@@ -7,10 +7,17 @@
 <meta name="description" content="BambuNegócio — ferramentas gratuitas para MEI, autônomo e lojinha: orçamento, recibo com valor por extenso, ordem de serviço, etiqueta de envio, cardápio com QR, precificação, caixa, fiado, WhatsApp e placa Pix. Tudo no navegador, sem login e sem marca d'água.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2245%22%20height%3D%2245%22%20rx%3D%2212%22%20fill%3D%22%237a4a08%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%226%22%20height%3D%2234%22%20rx%3D%223%22%20fill%3D%22%23f2c14e%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2217.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%237a4a08%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2228.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%237a4a08%22%2F%3E%3Cpath%20d%3D%22M19%2021l2.2-7h13.6L37%2021a4.6%204.6%200%2001-9%200%204.6%204.6%200%2001-9%200z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M21%2026h14v13H21z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222.6%22%2F%3E%3Crect%20x%3D%2225.5%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%229%22%20fill%3D%22%23f2c14e%22%2F%3E%3C/svg%3E">
 <title>BambuNegócio</title>
-<!-- Analytics / AdSense: cole aqui as tags do Google Analytics 4 e do AdSense com os seus IDs.
-     Melhores posições de anúncio nesta página: (1) abaixo das abas de ferramentas,
-     (2) entre o painel da ferramenta e o rodapé. Não coloque anúncio dentro dos
-     formulários nem perto dos botões de baixar PDF, para não gerar clique acidental. -->
+<!-- Google Analytics 4 (família Bambu) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-3XKNFJ2JWL');
+</script>
+<!-- Google AdSense (família Bambu) -->
+<meta name="google-adsense-account" content="ca-pub-5726177251340565">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,7 +44,9 @@
   }
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip}
+img,canvas,svg,table{max-width:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
@@ -49,6 +58,20 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
 .brand .hl{color:var(--accent)}
 .header-spacer{flex:1}
+.family-seal{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 13px 6px 9px;
+  font-size:.83rem;font-weight:700;text-decoration:none;white-space:nowrap;min-height:36px}
+.family-seal:hover{border-color:var(--accent)}
+.family-seal svg{flex:none}
+@media(max-width:640px){
+  .header-in{flex-wrap:wrap;padding:10px 16px;row-gap:8px;column-gap:10px}
+  .family-seal{order:3}
+  .lang-switch button{padding:7px 11px}
+}
+.ad-slot{max-width:1080px;margin:0 auto;padding:0 20px}
+.ad-slot .adsbygoogle{display:block}
+.ad-slot .adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+.ad-slot:has(.adsbygoogle[data-ad-status="filled"]){margin-bottom:40px}
 .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
 .lang-switch button{border:0;background:none;padding:7px 13px;min-height:36px;font-size:.85rem;font-weight:600;color:var(--muted)}
 .lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -119,8 +142,14 @@ details.profile summary{cursor:pointer;font-weight:700;font-size:1.02rem;padding
 .qty-ctl button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700}
 .qty-ctl span{min-width:24px;text-align:center;font-weight:700}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
-footer nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
-footer a{color:var(--accent);font-weight:600;text-decoration:none;padding:6px 2px}
+footer .family-title{margin:0 0 4px;font-weight:700;color:var(--ink);font-size:1rem}
+footer .family-sub{margin:0 auto 14px;max-width:560px}
+footer nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+footer a{color:var(--accent);font-weight:600;text-decoration:none;padding:7px 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);white-space:nowrap}
+footer a:hover{border-color:var(--accent)}
+footer a.current{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+footer a .here{font-weight:500;font-size:.82em;opacity:.85}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:600;font-size:.92rem;
   opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw;text-align:center}
@@ -128,13 +157,8 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none;padding:6px 2p
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;min-height:40px;font-weight:600;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-@media print{header,.tabs,.btn-row,.hero,footer{display:none}}
+@media print{header,.tabs,.btn-row,.hero,footer,.ad-slot{display:none}}
 </style>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
-<!-- Google AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
 </head>
 <body>
 <header>
@@ -143,6 +167,10 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none;padding:6px 2p
       <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#7a4a08"/><rect x="7" y="7" width="6" height="34" rx="3" fill="#f2c14e"/><rect x="7" y="17.5" width="6" height="2.4" fill="#7a4a08"/><rect x="7" y="28.5" width="6" height="2.4" fill="#7a4a08"/><path d="M19 21l2.2-7h13.6L37 21a4.6 4.6 0 01-9 0 4.6 4.6 0 01-9 0z" fill="#fff"/><path d="M21 26h14v13H21z" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="25.5" y="30" width="5" height="9" fill="#f2c14e"/></svg>
       <span>Bambu<span class="hl">Negócio</span></span>
     </div>
+    <a class="family-seal" href="https://mariobignami.github.io/" target="_blank" rel="noopener">
+      <svg width="14" height="18" viewBox="0 0 14 20" aria-hidden="true"><rect x="4" y="0" width="6" height="20" rx="3" fill="#5a8f3e"/><rect x="4" y="6" width="6" height="1.8" fill="#2f5520"/><rect x="4" y="13" width="6" height="1.8" fill="#2f5520"/><path d="M10 3c2.4-.6 3.8.2 4 2-1.8.8-3.4.2-4-2z" fill="#7cb85c" transform="translate(-1.5 0)"/></svg>
+      <span data-i18n="familySeal">Família Bambu</span><span aria-hidden="true">↗</span>
+    </a>
     <div class="header-spacer"></div>
     <div class="lang-switch" role="group" aria-label="Language">
       <button data-lang="pt" aria-pressed="true">PT</button>
@@ -191,16 +219,32 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none;padding:6px 2p
   <div id="views"></div>
 </main>
 
+<aside class="ad-slot" aria-label="Publicidade">
+  <ins class="adsbygoogle" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+
 <footer>
-  <nav>
+  <div class="wrap">
+    <p class="family-title" data-i18n="familyTitle">Família Bambu</p>
+    <p class="family-sub" data-i18n="familySub">Ferramentas gratuitas, sem login, que rodam no seu navegador. Conheça os outros sites da família:</p>
+    <nav aria-label="Família Bambu">
+    <a href="https://mariobignami.github.io/" target="_blank" rel="noopener"><span data-i18n="familyPortal">Portal Bambu</span></a>
     <a href="https://mariobignami.github.io/bambupdf/" target="_blank" rel="noopener">BambuPDF</a>
-    <a href="https://mariobignami.github.io/bambu-dev/" target="_blank" rel="noopener">BambuDev</a>
-    <a href="https://mariobignami.github.io/bambu-calc/" target="_blank" rel="noopener">BambuCalc</a>
+    <a href="https://mariobignami.github.io/bambu-video/" target="_blank" rel="noopener">BambuVídeo</a>
+    <a href="https://mariobignami.github.io/bambu-audio/" target="_blank" rel="noopener">BambuÁudio</a>
     <a href="https://mariobignami.github.io/bambu-foto/" target="_blank" rel="noopener">BambuFoto</a>
     <a href="https://mariobignami.github.io/bambu-qr/" target="_blank" rel="noopener">BambuQR</a>
     <a href="https://mariobignami.github.io/bambu-curriculo/" target="_blank" rel="noopener">BambuCurrículo</a>
-  </nav>
-  <p data-i18n="footerNote"></p>
+    <a href="https://mariobignami.github.io/bambu-calc/" target="_blank" rel="noopener">BambuCalc</a>
+    <a href="https://mariobignami.github.io/bambu-dev/" target="_blank" rel="noopener">BambuDev</a>
+    <a class="current" href="https://mariobignami.github.io/bambu-negocio/" aria-current="page">BambuNegócio <span class="here" data-i18n="familyHere">(você está aqui)</span></a>
+    <a href="https://mariobignami.github.io/bambu-texto/" target="_blank" rel="noopener">BambuTexto</a>
+    <a href="https://mariobignami.github.io/bambu-moeda/" target="_blank" rel="noopener">BambuMoeda</a>
+    <a href="https://mariobignami.github.io/fipefacil/" target="_blank" rel="noopener">FipeFácil</a>
+    </nav>
+    <p data-i18n="footerNote"></p>
+  </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -217,6 +261,8 @@ pt:{
  save:'Salvar', saved:'Salvo neste navegador', backupExport:'Exportar backup (JSON)', backupImport:'Importar backup',
  profileHint:'Os dados ficam salvos só neste navegador. Exporte o backup para trocar de aparelho ou não perder nada.',
  backupDone:'Backup baixado', backupImported:'Backup importado', backupError:'Arquivo de backup inválido',
+ familySeal:'Família Bambu', familyTitle:'Família Bambu', familyPortal:'Portal Bambu', familyHere:'(você está aqui)',
+ familySub:'Ferramentas gratuitas, sem login, que rodam no seu navegador. Conheça os outros sites da família:',
  footerNote:'BambuNegócio faz parte da família Bambu. Documentos gerados aqui não substituem nota fiscal nem orientação contábil.',
  tabQuote:'Orçamento', tabReceipt:'Recibo', tabService:'OS e proposta', tabLabel:'Etiqueta',
  tabMenu:'Cardápio', tabPricing:'Precificação', tabCash:'Caixa e troco', tabCredit:'Fiado',
@@ -308,6 +354,8 @@ en:{
  save:'Save', saved:'Saved in this browser', backupExport:'Export backup (JSON)', backupImport:'Import backup',
  profileHint:'Data is stored only in this browser. Export a backup to switch devices or avoid losing anything.',
  backupDone:'Backup downloaded', backupImported:'Backup imported', backupError:'Invalid backup file',
+ familySeal:'Bambu Family', familyTitle:'Bambu Family', familyPortal:'Bambu Portal', familyHere:'(you are here)',
+ familySub:'Free tools, no login, running in your browser. Meet the other sites in the family:',
  footerNote:'BambuNegócio is part of the Bambu family. Documents generated here do not replace an invoice or accounting advice. Templates follow the Brazilian standard.',
  tabQuote:'Quote', tabReceipt:'Receipt', tabService:'Work order & proposal', tabLabel:'Label',
  tabMenu:'Menu', tabPricing:'Pricing', tabCash:'Cash & change', tabCredit:'Credit book',
@@ -399,6 +447,8 @@ es:{
  save:'Guardar', saved:'Guardado en este navegador', backupExport:'Exportar copia (JSON)', backupImport:'Importar copia',
  profileHint:'Los datos quedan guardados solo en este navegador. Exporta la copia para cambiar de aparato o no perder nada.',
  backupDone:'Copia descargada', backupImported:'Copia importada', backupError:'Archivo de copia inválido',
+ familySeal:'Familia Bambu', familyTitle:'Familia Bambu', familyPortal:'Portal Bambu', familyHere:'(estás aquí)',
+ familySub:'Herramientas gratis, sin registro, que corren en tu navegador. Conoce los otros sitios de la familia:',
  footerNote:'BambuNegócio es parte de la familia Bambu. Los documentos generados aquí no reemplazan la factura ni la asesoría contable. Las plantillas siguen el estándar brasileño.',
  tabQuote:'Presupuesto', tabReceipt:'Recibo', tabService:'Orden y propuesta', tabLabel:'Etiqueta',
  tabMenu:'Menú', tabPricing:'Precios', tabCash:'Caja y cambio', tabCredit:'Fiado',
