@@ -84,7 +84,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .badge{display:inline-flex;align-items:center;background:var(--accent-soft);color:var(--accent);
   border-radius:999px;padding:5px 13px;font-size:.84rem;font-weight:600}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:24px 0 20px}
-.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.tab{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:600;font-size:.92rem;color:var(--muted)}
 .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .view{display:none;padding-bottom:56px}
 .view.active{display:block}
@@ -298,6 +298,7 @@ footer a .here{font-weight:500;font-size:.82em;opacity:.85}
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </aside>
 
+<!-- bambu:seo-tool -->
 <footer>
   <div class="wrap">
     <p class="family-title" data-i18n="familyTitle">Família Bambu</p>
@@ -1046,10 +1047,11 @@ function buildTabs(){
   var tabs = $('tabs'), views = $('views');
   tabs.innerHTML = ''; views.innerHTML = '';
   VIEWS.forEach(function(v, i){
-    var b = document.createElement('button');
+    var b = document.createElement('a');
     b.className = 'tab'; b.dataset.view = v.id; b.dataset.i18n = v.tab;
+    b.href = '/negocio/' + BAMBU_TOOL_SLUGS[v.id] + '/';
     b.setAttribute('aria-pressed', String(i === 0));
-    b.addEventListener('click', function(){ showView(v.id); });
+    b.addEventListener('click', function(ev){ ev.preventDefault(); showView(v.id); bambuPushTool(v.id); });
     tabs.appendChild(b);
     views.insertAdjacentHTML('beforeend', v.html);
   });
@@ -1063,6 +1065,33 @@ function showView(id){
     b.setAttribute('aria-pressed', String(b.dataset.view === id));
   });
 }
+
+/* ---------- páginas por ferramenta (Portal Bambu) ---------- */
+var BAMBU_TOOL_SLUGS={"quote":"gerador-de-orcamento","receipt":"gerador-de-recibo","service":"ordem-de-servico","label":"etiqueta-de-envio","menu":"cardapio-digital","pricing":"calculadora-de-preco","cash":"fechamento-de-caixa","credit":"controle-de-fiado","whats":"link-whatsapp","pix":"plaquinha-pix","calc":"ponto-de-equilibrio"};
+var BAMBU_SLUG_TOOLS={}; Object.keys(BAMBU_TOOL_SLUGS).forEach(function(k){BAMBU_SLUG_TOOLS[BAMBU_TOOL_SLUGS[k]]=k;});
+var BAMBU_DEFAULT_TITLE=document.title;
+function bambuToolFromUrl(){
+  if(window.__BAMBU_INITIAL_TOOL__&&BAMBU_TOOL_SLUGS[window.__BAMBU_INITIAL_TOOL__])return window.__BAMBU_INITIAL_TOOL__;
+  var m=location.pathname.match(/\/negocio\/([^\/]+)\/?$/);
+  return m&&BAMBU_SLUG_TOOLS[m[1]]?BAMBU_SLUG_TOOLS[m[1]]:null;
+}
+function bambuToolTitle(id){
+  var v=VIEWS.filter(function(x){return x.id===id;})[0];
+  if(v)document.title=t(v.tab)+" online grátis | BambuNegócio";
+}
+function bambuPushTool(id){
+  var slug=BAMBU_TOOL_SLUGS[id]; if(!slug)return;
+  if(location.pathname!==("/negocio/"+slug+"/"))history.pushState({bambuTool:id},"","/negocio/"+slug+"/"+location.search);
+  bambuToolTitle(id);
+}
+function bambuPushHome(){
+  if(/^\/negocio\/[^\/]+\/?$/.test(location.pathname))history.pushState({bambuTool:null},"","/negocio/"+location.search);
+  document.title=BAMBU_DEFAULT_TITLE;
+}
+window.addEventListener("popstate",function(e){
+  var id=(e.state&&e.state.bambuTool)||bambuToolFromUrl();
+  if(id){ showView(id); bambuToolTitle(id); } else { showView('quote'); document.title=BAMBU_DEFAULT_TITLE; }
+});
 
 /* ============ QR drawing ============ */
 function drawQr(canvas, text){
@@ -1734,6 +1763,8 @@ function detectLang(){
 function init(){
   LANG = detectLang();
   buildTabs();
+  var bambuInitial = bambuToolFromUrl();
+  if(bambuInitial){ showView(bambuInitial); bambuToolTitle(bambuInitial); }
 
   /* defaults */
   $('qValidity').value = 7;
