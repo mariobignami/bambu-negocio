@@ -1,0 +1,1759 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="BambuNegócio — ferramentas gratuitas para MEI, autônomo e lojinha: orçamento, recibo com valor por extenso, ordem de serviço, etiqueta de envio, cardápio com QR, precificação, caixa, fiado, WhatsApp e placa Pix. Tudo no navegador, sem login e sem marca d'água.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2245%22%20height%3D%2245%22%20rx%3D%2212%22%20fill%3D%22%237a4a08%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%226%22%20height%3D%2234%22%20rx%3D%223%22%20fill%3D%22%23f2c14e%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2217.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%237a4a08%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2228.5%22%20width%3D%226%22%20height%3D%222.4%22%20fill%3D%22%237a4a08%22%2F%3E%3Cpath%20d%3D%22M19%2021l2.2-7h13.6L37%2021a4.6%204.6%200%2001-9%200%204.6%204.6%200%2001-9%200z%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M21%2026h14v13H21z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222.6%22%2F%3E%3Crect%20x%3D%2225.5%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%229%22%20fill%3D%22%23f2c14e%22%2F%3E%3C/svg%3E">
+<title>BambuNegócio</title>
+<!-- Analytics / AdSense: cole aqui as tags do Google Analytics 4 e do AdSense com os seus IDs.
+     Melhores posições de anúncio nesta página: (1) abaixo das abas de ferramentas,
+     (2) entre o painel da ferramenta e o rodapé. Não coloque anúncio dentro dos
+     formulários nem perto dos botões de baixar PDF, para não gerar clique acidental. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f5f2ec; --surface:#ffffff; --surface2:#efe9dc; --ink:#241a0c; --muted:#77664a;
+  --line:#e0d5bf; --accent:#96600f; --accent-ink:#ffffff; --accent-soft:#f7ead0;
+  --gold:#c98a1b; --warn-bg:#fdf3d7; --warn-ink:#7a5b00; --warn-line:#ecd27a;
+  --err-bg:#fde8e8; --err-ink:#9b1c1c; --ok:#0b7a4b;
+  --shadow:0 1px 2px rgba(90,60,5,.06),0 8px 24px rgba(90,60,5,.08);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#171208; --surface:#221a0e; --surface2:#2c2113; --ink:#f3ead8; --muted:#b3a284;
+    --line:#3d2f1a; --accent:#e8b44a; --accent-ink:#2a1c04; --accent-soft:#33270f;
+    --gold:#e8b44a; --warn-bg:#2e270e; --warn-ink:#f2d06b; --warn-line:#5c4d16;
+    --err-bg:#331414; --err-ink:#f3a3a3; --ok:#3ecf8e;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.brand .hl{color:var(--accent)}
+.header-spacer{flex:1}
+.lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-switch button{border:0;background:none;padding:7px 13px;min-height:36px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:38px 0 4px;text-align:center}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.hero h1 .hl{color:var(--accent)}
+.hero p{margin:0 auto;max-width:660px;color:var(--muted);font-size:1.02rem}
+.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.badge{display:inline-flex;align-items:center;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:5px 13px;font-size:.84rem;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:24px 0 20px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.view{display:none;padding-bottom:56px}
+.view.active{display:block}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.panel + .panel{margin-top:14px}
+.panel h2{margin:0 0 4px;font-size:1.25rem;letter-spacing:-.01em}
+.panel .sub{margin:0 0 16px;color:var(--muted);font-size:.94rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}}
+label.f-label{display:block;font-weight:600;font-size:.88rem;margin:0 0 6px}
+input[type=text],input[type=number],input[type=tel],input[type=email],input[type=date],input[type=file],select,textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  padding:10px 12px;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);
+  background:var(--surface);border-radius:999px;padding:10px 20px;min-height:44px;font-weight:600;font-size:.94rem;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.wa{background:#128c4b;border-color:#128c4b;color:#fff}
+.btn.small{padding:6px 14px;min-height:38px;font-size:.87rem}
+.btn.danger{color:var(--err-ink)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.result .big{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+.result table{width:100%;border-collapse:collapse;font-size:.95rem}
+.result td{padding:4px 0}
+.result td:last-child{text-align:right;font-weight:600}
+.result tr.total td{border-top:1px solid var(--line);padding-top:8px;font-size:1.08rem}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);
+  border-radius:12px;padding:12px 16px;font-size:.9rem;margin-top:16px}
+.items-head,.item-row{display:grid;grid-template-columns:1fr 84px 120px 110px 40px;gap:8px;align-items:center}
+.items-head{font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.item-row{margin-bottom:8px}
+.item-row .line-total{font-weight:600;text-align:right}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;width:40px;height:44px;font-size:1rem;color:var(--err-ink)}
+@media(max-width:720px){
+  .items-head{display:none}
+  .item-row{grid-template-columns:1fr 70px 100px 40px}
+  .item-row .line-total{display:none}
+}
+table.data{width:100%;border-collapse:collapse;font-size:.92rem}
+table.data th,table.data td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.data td.num,table.data th.num{text-align:right}
+.qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px;color:#241a0c}
+.qr-box canvas{max-width:100%;height:auto}
+details.profile{margin-top:22px}
+details.profile summary{cursor:pointer;font-weight:700;font-size:1.02rem;padding:4px 0;min-height:36px}
+.logo-preview{max-height:64px;max-width:180px;border-radius:8px;display:none;margin-top:8px}
+.menu-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.menu-item img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--surface2)}
+.menu-item .no-photo{width:56px;height:56px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.68rem;text-align:center;padding:4px}
+.qty-ctl{display:flex;align-items:center;gap:6px}
+.qty-ctl button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700}
+.qty-ctl span{min-width:24px;text-align:center;font-weight:700}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+footer nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+footer a{color:var(--accent);font-weight:600;text-decoration:none;padding:6px 2px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:600;font-size:.92rem;
+  opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;min-height:40px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media print{header,.tabs,.btn-row,.hero,footer{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-in">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#7a4a08"/><rect x="7" y="7" width="6" height="34" rx="3" fill="#f2c14e"/><rect x="7" y="17.5" width="6" height="2.4" fill="#7a4a08"/><rect x="7" y="28.5" width="6" height="2.4" fill="#7a4a08"/><path d="M19 21l2.2-7h13.6L37 21a4.6 4.6 0 01-9 0 4.6 4.6 0 01-9 0z" fill="#fff"/><path d="M21 26h14v13H21z" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="25.5" y="30" width="5" height="9" fill="#f2c14e"/></svg>
+      <span>Bambu<span class="hl">Negócio</span></span>
+    </div>
+    <div class="header-spacer"></div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="pt" aria-pressed="true">PT</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+      <button data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n-html="heroTitle"></h1>
+    <p data-i18n="heroSub"></p>
+    <div class="badges">
+      <span class="badge" data-i18n="badgeFree"></span>
+      <span class="badge" data-i18n="badgeNoLogin"></span>
+      <span class="badge" data-i18n="badgeBrowser"></span>
+      <span class="badge" data-i18n="badgeNoWatermark"></span>
+    </div>
+  </section>
+
+  <details class="profile panel" id="profilePanel">
+    <summary data-i18n="profileTitle"></summary>
+    <p class="sub" data-i18n="profileSub"></p>
+    <div class="grid">
+      <div><label class="f-label" data-i18n="bizName"></label><input type="text" id="pfName" autocomplete="organization"></div>
+      <div><label class="f-label" data-i18n="bizDoc"></label><input type="text" id="pfDoc"></div>
+      <div><label class="f-label" data-i18n="bizPhone"></label><input type="tel" id="pfPhone" placeholder="(15) 99999-9999"></div>
+      <div><label class="f-label" data-i18n="bizEmail"></label><input type="email" id="pfEmail"></div>
+      <div><label class="f-label" data-i18n="bizAddress"></label><input type="text" id="pfAddress"></div>
+      <div><label class="f-label" data-i18n="bizCity"></label><input type="text" id="pfCity"></div>
+      <div><label class="f-label" data-i18n="bizPix"></label><input type="text" id="pfPix"></div>
+      <div><label class="f-label" data-i18n="bizLogo"></label><input type="file" id="pfLogo" accept="image/*">
+        <img class="logo-preview" id="pfLogoPreview" alt=""></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="pfSave" data-i18n="save"></button>
+      <button class="btn" id="backupExport" data-i18n="backupExport"></button>
+      <label class="btn" for="backupImport" data-i18n="backupImport"></label>
+      <input type="file" id="backupImport" accept="application/json" hidden>
+    </div>
+    <p class="hint" data-i18n="profileHint"></p>
+  </details>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div id="views"></div>
+</main>
+
+<footer>
+  <nav>
+    <a href="https://mariobignami.github.io/bambupdf/" target="_blank" rel="noopener">BambuPDF</a>
+    <a href="https://mariobignami.github.io/bambu-dev/" target="_blank" rel="noopener">BambuDev</a>
+    <a href="https://mariobignami.github.io/bambu-calc/" target="_blank" rel="noopener">BambuCalc</a>
+    <a href="https://mariobignami.github.io/bambu-foto/" target="_blank" rel="noopener">BambuFoto</a>
+    <a href="https://mariobignami.github.io/bambu-qr/" target="_blank" rel="noopener">BambuQR</a>
+    <a href="https://mariobignami.github.io/bambu-curriculo/" target="_blank" rel="noopener">BambuCurrículo</a>
+  </nav>
+  <p data-i18n="footerNote"></p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============ i18n ============ */
+var T = {
+pt:{
+ heroTitle:'O balcão do seu negócio, <span class="hl">grátis e sem login</span>',
+ heroSub:'Orçamento, recibo, etiqueta, cardápio com QR, precificação, caixa e fiado para MEI, autônomo e lojinha. Tudo roda no seu navegador: nenhum dado sai do aparelho.',
+ badgeFree:'100% grátis', badgeNoLogin:'Sem login', badgeBrowser:'Roda no navegador', badgeNoWatermark:'Sem marca d’água',
+ profileTitle:'Meu negócio', profileSub:'Preencha uma vez e os dados entram sozinhos em todos os documentos.',
+ bizName:'Nome do negócio', bizDoc:'CPF ou CNPJ', bizPhone:'WhatsApp do negócio', bizEmail:'E-mail',
+ bizAddress:'Endereço', bizCity:'Cidade/UF', bizPix:'Chave Pix', bizLogo:'Logo (opcional)',
+ save:'Salvar', saved:'Salvo neste navegador', backupExport:'Exportar backup (JSON)', backupImport:'Importar backup',
+ profileHint:'Os dados ficam salvos só neste navegador. Exporte o backup para trocar de aparelho ou não perder nada.',
+ backupDone:'Backup baixado', backupImported:'Backup importado', backupError:'Arquivo de backup inválido',
+ footerNote:'BambuNegócio faz parte da família Bambu. Documentos gerados aqui não substituem nota fiscal nem orientação contábil.',
+ tabQuote:'Orçamento', tabReceipt:'Recibo', tabService:'OS e proposta', tabLabel:'Etiqueta',
+ tabMenu:'Cardápio', tabPricing:'Precificação', tabCash:'Caixa e troco', tabCredit:'Fiado',
+ tabWhats:'WhatsApp', tabPix:'Pix e cartão', tabCalc:'Calculadoras',
+ client:'Cliente', clientPhone:'WhatsApp do cliente', description:'Descrição', qty:'Qtd.', unitPrice:'Preço unit.',
+ lineTotal:'Total', addItem:'+ Adicionar item', subtotal:'Subtotal', discount:'Desconto',
+ discountType:'Tipo de desconto', percent:'%', amount:'Valor', freight:'Frete / entrega',
+ total:'Total', validity:'Validade (dias)', conditions:'Condições e observações',
+ downloadPdf:'Baixar PDF', sendWhats:'Enviar no WhatsApp', copyText:'Copiar texto', copied:'Copiado!',
+ quoteTitle:'Gerador de orçamento', quoteSub:'Monte os itens, confira o total e baixe o PDF ou mande direto no WhatsApp do cliente.',
+ quoteNumber:'Número do orçamento', quoteDoc:'ORÇAMENTO', validUntil:'Válido até', date:'Data',
+ needBizName:'Preencha o nome do negócio em “Meu negócio” para o documento sair completo.',
+ needPhone:'Informe um WhatsApp válido com DDD.',
+ receiptTitle:'Recibo', receiptSub:'Valor por extenso automático. O PDF sai com duas vias na mesma folha.',
+ receiptAmount:'Valor recebido', payer:'Recebi de', referringTo:'Referente a', payMethod:'Forma de pagamento',
+ pmPix:'Pix', pmCash:'Dinheiro', pmCard:'Cartão', pmTransfer:'Transferência', pmOther:'Outro',
+ receiptCity:'Cidade', signature:'Assinatura (nome de quem recebe)', receiptDoc:'RECIBO',
+ receivedFrom:'Recebi de', amountWords:'a importância de', copyLabel:'via',
+ serviceTitle:'Ordem de serviço e proposta', serviceSub:'Dois documentos simples em PDF, com os dados do seu negócio no topo.',
+ osTab:'Ordem de serviço', propTab:'Proposta comercial',
+ osEquipment:'Equipamento / serviço', osProblem:'Problema relatado', osDone:'Serviço realizado',
+ osDeadline:'Prazo', osWarranty:'Garantia', osValue:'Valor total', osDoc:'ORDEM DE SERVIÇO',
+ propTitleField:'Título da proposta', propScope:'Escopo do trabalho', propValue:'Investimento',
+ propDeadline:'Prazo de execução', propConditions:'Condições de pagamento', propDoc:'PROPOSTA COMERCIAL',
+ labelTitle:'Etiqueta de envio', labelSub:'Remetente vem do seu cadastro. Escolha o tamanho e baixe o PDF pronto para imprimir e colar.',
+ recipient:'Destinatário', recipName:'Nome do destinatário', recipAddress:'Endereço completo',
+ recipCep:'CEP', recipCity:'Cidade/UF', tracking:'Código de rastreio (opcional)',
+ labelSize:'Tamanho da etiqueta', labelA4:'Folha A4 com 4 etiquetas', sender:'Remetente', toLabel:'DESTINATÁRIO',
+ menuTitle:'Cardápio / catálogo com QR', menuSub:'Cadastre os itens. O cliente escolhe as quantidades aqui e o pedido sai montado no WhatsApp do negócio. O QR acompanha o pedido.',
+ menuName:'Nome do item', menuCategory:'Categoria', menuPrice:'Preço', menuPhoto:'Foto (opcional)',
+ addMenuItem:'+ Adicionar ao cardápio', menuPdf:'Baixar cardápio em PDF', orderTitle:'Pedido',
+ orderEmpty:'Escolha as quantidades nos itens acima.', orderTotal:'Total do pedido',
+ sendOrder:'Mandar pedido no WhatsApp', menuQrHint:'QR do pedido: aponte a câmera e o WhatsApp abre com o pedido pronto.',
+ menuEmpty:'Nenhum item ainda. Adicione o primeiro acima.', remove:'Remover',
+ pricingTitle:'Precificação', pricingSub:'Descubra o preço que cobre custo, imposto, taxa e ainda deixa a margem que você quer.',
+ cost:'Custo do produto', fixedUnit:'Custo fixo por unidade (embalagem etc.)', taxPct:'Impostos (%)',
+ cardPct:'Taxa do cartão / maquininha (%)', mktPct:'Comissão do marketplace (%)', marginPct:'Margem de lucro desejada (%)',
+ sellPrice:'Preço de venda sugerido', profitUnit:'Lucro por unidade', feesTotal:'Impostos e taxas por unidade',
+ pricingError:'A soma de impostos, taxas e margem passou de 100%. Reduza algum percentual.',
+ feesTableTitle:'Taxas de referência (aproximadas)', feesTableSub:'Valores típicos praticados no Brasil em 2026, só para você ter uma base. Taxa muda por plano, volume e prazo de recebimento: confira a sua taxa atual no app da maquininha ou do marketplace antes de precificar.',
+ feeChannel:'Canal', feeRange:'Taxa típica',
+ pricingExample:'Exemplo: custo de R$ 50, imposto de 6%, cartão 3,5% e margem de 30% dão preço perto de R$ 82,64.',
+ cashTitle:'Troco e fechamento de caixa', cashSub:'Troco com a quebra em cédulas e moedas, e o fechamento do dia sem conta de cabeça.',
+ changeTitle:'Calculadora de troco', saleTotal:'Valor da compra', received:'Valor recebido', change:'Troco',
+ changeMissing:'Faltam', closeTitle:'Fechamento do dia', openCash:'Fundo de caixa inicial',
+ inCash:'Entradas em dinheiro', inPix:'Entradas no Pix', inCard:'Entradas no cartão', inOther:'Outras entradas',
+ sangria:'Sangria / retiradas', countedCash:'Dinheiro contado na gaveta',
+ expectedCash:'Dinheiro esperado na gaveta', dayTotal:'Total vendido no dia', difference:'Diferença',
+ diffOk:'Caixa bateu certinho.', diffShort:'Faltando no caixa.', diffOver:'Sobrou no caixa.',
+ creditTitle:'Fiado / caderneta', creditSub:'Quem deve, quanto deve e lembrete educado no WhatsApp. Salvo neste navegador, com backup no painel “Meu negócio”.',
+ creditName:'Nome do cliente', creditPhone:'WhatsApp (opcional)', addClient:'Adicionar cliente',
+ entryDesc:'Descrição do lançamento', entryAmount:'Valor', entryDebt:'Fiado (deve)', entryPay:'Pagamento',
+ addEntry:'Lançar', balance:'Saldo devedor', remind:'Cobrar no WhatsApp', noClients:'Nenhum cliente na caderneta ainda.',
+ paidUp:'Em dia', deleteClient:'Excluir cliente', entries:'lançamentos',
+ whatsTitle:'Link e mensagens de WhatsApp', whatsSub:'Modelos prontos e editáveis. Gere o link, copie e cole onde quiser: Instagram, Google, etiqueta, bio.',
+ whatsPhone:'Número com DDD', whatsTemplate:'Modelo de mensagem', whatsMessage:'Mensagem (edite à vontade)',
+ tplCharge:'Cobrança educada', tplAfter:'Pós-venda', tplPromo:'Promoção', tplHello:'Primeiro contato',
+ whatsLink:'Seu link', openLink:'Abrir no WhatsApp',
+ pixTitle:'Placa Pix e cartão de visita', pixSub:'Placa para o balcão com QR Pix válido e cartão digital com QR que salva seu contato no celular do cliente.',
+ pixKey:'Chave Pix', pixName:'Nome do recebedor', pixCity:'Cidade', pixAmount:'Valor (opcional, deixe vazio para valor livre)',
+ pixPlateSize:'Tamanho da placa', pixPayload:'Pix copia e cola', scanToPay:'Aponte a câmera e pague',
+ cardTitle:'Cartão de visita digital', cardName:'Seu nome', cardRole:'Cargo / o que você faz',
+ cardPhone:'Telefone / WhatsApp', cardEmail:'E-mail', cardSite:'Site ou Instagram', cardPdf:'Baixar cartão em PDF',
+ cardQrHint:'QR do cartão: o cliente escaneia e salva seu contato.',
+ calcTitle:'Calculadoras rápidas do negócio', calcSub:'Ponto de equilíbrio, markup x margem e desconto máximo sem prejuízo.',
+ beTitle:'Ponto de equilíbrio', beFixed:'Custos fixos do mês', bePrice:'Preço médio de venda',
+ beVar:'Custo variável por venda', beResult:'Vendas por mês para empatar', beRevenue:'Faturamento mínimo no mês',
+ beError:'O preço precisa ser maior que o custo variável por venda.',
+ mmTitle:'Markup x margem', mmCost:'Custo', mmMarkup:'Markup (%)', mmMargin:'Margem (%)', mmPrice:'Preço resultante',
+ mmHint:'Markup de 100% sobre o custo é margem de 50% sobre o preço. Confundir os dois é o erro clássico de precificação.',
+ mdTitle:'Desconto máximo sem prejuízo', mdPrice:'Preço atual', mdCost:'Custo total por unidade',
+ mdMinMargin:'Margem mínima aceitável (%)', mdResult:'Desconto máximo', mdFloor:'Preço mínimo',
+ docFooter:'Gerado com BambuNegócio', page:'Página', of:'de',
+ quoteMsgHello:'Olá', quoteMsgIntro:'segue seu orçamento', quoteMsgTotal:'Total', quoteMsgValid:'Válido até',
+ orderMsgIntro:'Olá! Quero fazer um pedido:', remindMsg:'Olá {name}, tudo bem? Passando para lembrar do valor de {value} em aberto aqui na loja. Quando puder, me chama para combinarmos o pagamento. Obrigado!',
+ tplChargeText:'Olá {name}, tudo bem? Passando para lembrar do valor de {value} que vence em {date}. Se já pagou, desconsidere. Qualquer dúvida, me chama por aqui. Obrigado!',
+ tplAfterText:'Olá {name}! Obrigado pela compra. Chegou tudo certinho? Se precisar de qualquer coisa, é só chamar. E se puder indicar a gente para um amigo, ajuda demais!',
+ tplPromoText:'Olá {name}! Essa semana tem {promo} aqui na loja, só até {date}. Quer que eu separe o seu?',
+ tplHelloText:'Olá! Vi seu contato e quero saber mais sobre os produtos e serviços. Pode me passar mais informações?',
+ brlNote:''
+},
+en:{
+ heroTitle:'Your shop counter, <span class="hl">free and with no login</span>',
+ heroSub:'Quotes, receipts, shipping labels, QR menu, pricing, cash register and credit book for freelancers and small shops. Everything runs in your browser: no data leaves the device.',
+ badgeFree:'100% free', badgeNoLogin:'No login', badgeBrowser:'Runs in the browser', badgeNoWatermark:'No watermark',
+ profileTitle:'My business', profileSub:'Fill it in once and the details appear automatically on every document.',
+ bizName:'Business name', bizDoc:'Tax ID (CPF/CNPJ)', bizPhone:'Business WhatsApp', bizEmail:'Email',
+ bizAddress:'Address', bizCity:'City/State', bizPix:'Pix key', bizLogo:'Logo (optional)',
+ save:'Save', saved:'Saved in this browser', backupExport:'Export backup (JSON)', backupImport:'Import backup',
+ profileHint:'Data is stored only in this browser. Export a backup to switch devices or avoid losing anything.',
+ backupDone:'Backup downloaded', backupImported:'Backup imported', backupError:'Invalid backup file',
+ footerNote:'BambuNegócio is part of the Bambu family. Documents generated here do not replace an invoice or accounting advice. Templates follow the Brazilian standard.',
+ tabQuote:'Quote', tabReceipt:'Receipt', tabService:'Work order & proposal', tabLabel:'Label',
+ tabMenu:'Menu', tabPricing:'Pricing', tabCash:'Cash & change', tabCredit:'Credit book',
+ tabWhats:'WhatsApp', tabPix:'Pix & card', tabCalc:'Calculators',
+ client:'Client', clientPhone:'Client WhatsApp', description:'Description', qty:'Qty', unitPrice:'Unit price',
+ lineTotal:'Total', addItem:'+ Add item', subtotal:'Subtotal', discount:'Discount',
+ discountType:'Discount type', percent:'%', amount:'Amount', freight:'Shipping / delivery',
+ total:'Total', validity:'Valid for (days)', conditions:'Terms and notes',
+ downloadPdf:'Download PDF', sendWhats:'Send on WhatsApp', copyText:'Copy text', copied:'Copied!',
+ quoteTitle:'Quote generator', quoteSub:'Add the items, check the total and download the PDF or send it straight to the client on WhatsApp.',
+ quoteNumber:'Quote number', quoteDoc:'QUOTE', validUntil:'Valid until', date:'Date',
+ needBizName:'Fill in your business name under “My business” so the document is complete.',
+ needPhone:'Enter a valid WhatsApp number with area code.',
+ receiptTitle:'Receipt', receiptSub:'Amount in words, automatically. The PDF comes with two copies on one sheet.',
+ receiptAmount:'Amount received', payer:'Received from', referringTo:'For', payMethod:'Payment method',
+ pmPix:'Pix', pmCash:'Cash', pmCard:'Card', pmTransfer:'Bank transfer', pmOther:'Other',
+ receiptCity:'City', signature:'Signature (name of who received)', receiptDoc:'RECEIPT',
+ receivedFrom:'Received from', amountWords:'the amount of', copyLabel:'copy',
+ serviceTitle:'Work order and proposal', serviceSub:'Two simple PDF documents, with your business details at the top.',
+ osTab:'Work order', propTab:'Business proposal',
+ osEquipment:'Equipment / service', osProblem:'Reported problem', osDone:'Work performed',
+ osDeadline:'Deadline', osWarranty:'Warranty', osValue:'Total amount', osDoc:'WORK ORDER',
+ propTitleField:'Proposal title', propScope:'Scope of work', propValue:'Investment',
+ propDeadline:'Delivery time', propConditions:'Payment terms', propDoc:'BUSINESS PROPOSAL',
+ labelTitle:'Shipping label', labelSub:'Sender comes from your profile. Pick a size and download a print-ready PDF.',
+ recipient:'Recipient', recipName:'Recipient name', recipAddress:'Full address',
+ recipCep:'ZIP / postcode', recipCity:'City/State', tracking:'Tracking code (optional)',
+ labelSize:'Label size', labelA4:'A4 sheet with 4 labels', sender:'Sender', toLabel:'RECIPIENT',
+ menuTitle:'Menu / catalog with QR', menuSub:'Register your items. Customers pick quantities here and the order arrives ready-made on the business WhatsApp. The QR follows the order.',
+ menuName:'Item name', menuCategory:'Category', menuPrice:'Price', menuPhoto:'Photo (optional)',
+ addMenuItem:'+ Add to menu', menuPdf:'Download menu PDF', orderTitle:'Order',
+ orderEmpty:'Pick quantities on the items above.', orderTotal:'Order total',
+ sendOrder:'Send order on WhatsApp', menuQrHint:'Order QR: point the camera and WhatsApp opens with the order ready.',
+ menuEmpty:'No items yet. Add the first one above.', remove:'Remove',
+ pricingTitle:'Pricing', pricingSub:'Find the price that covers cost, tax and fees and still leaves the margin you want.',
+ cost:'Product cost', fixedUnit:'Fixed cost per unit (packaging etc.)', taxPct:'Taxes (%)',
+ cardPct:'Card / terminal fee (%)', mktPct:'Marketplace commission (%)', marginPct:'Desired profit margin (%)',
+ sellPrice:'Suggested selling price', profitUnit:'Profit per unit', feesTotal:'Taxes and fees per unit',
+ pricingError:'Taxes, fees and margin add up to over 100%. Lower one of the percentages.',
+ feesTableTitle:'Reference fees (approximate)', feesTableSub:'Typical rates charged in Brazil in 2026, just as a baseline. Fees vary by plan, volume and payout time: check your current fee in the terminal or marketplace app before pricing.',
+ feeChannel:'Channel', feeRange:'Typical fee',
+ pricingExample:'Example: cost 50, tax 6%, card 3.5% and margin 30% give a price near 82.64.',
+ cashTitle:'Change and cash closing', cashSub:'Change broken down into bills and coins, and the end-of-day closing without mental math.',
+ changeTitle:'Change calculator', saleTotal:'Purchase amount', received:'Amount received', change:'Change',
+ changeMissing:'Still missing', closeTitle:'End-of-day closing', openCash:'Opening cash float',
+ inCash:'Cash in', inPix:'Pix in', inCard:'Card in', inOther:'Other in',
+ sangria:'Withdrawals / cash drops', countedCash:'Cash counted in the drawer',
+ expectedCash:'Expected cash in the drawer', dayTotal:'Total sold today', difference:'Difference',
+ diffOk:'The drawer balances exactly.', diffShort:'Short in the drawer.', diffOver:'Extra in the drawer.',
+ creditTitle:'Credit book', creditSub:'Who owes you, how much, and a polite WhatsApp reminder. Saved in this browser, with backup under “My business”.',
+ creditName:'Client name', creditPhone:'WhatsApp (optional)', addClient:'Add client',
+ entryDesc:'Entry description', entryAmount:'Amount', entryDebt:'Credit (owes)', entryPay:'Payment',
+ addEntry:'Add entry', balance:'Outstanding balance', remind:'Remind on WhatsApp', noClients:'No clients in the book yet.',
+ paidUp:'Paid up', deleteClient:'Delete client', entries:'entries',
+ whatsTitle:'WhatsApp link and messages', whatsSub:'Ready-made, editable templates. Generate the link, copy it and paste it anywhere: Instagram, Google, labels, bio.',
+ whatsPhone:'Number with area code', whatsTemplate:'Message template', whatsMessage:'Message (edit freely)',
+ tplCharge:'Polite payment reminder', tplAfter:'After-sale', tplPromo:'Promotion', tplHello:'First contact',
+ whatsLink:'Your link', openLink:'Open in WhatsApp',
+ pixTitle:'Pix sign and business card', pixSub:'A counter sign with a valid Pix QR and a digital card whose QR saves your contact on the client phone.',
+ pixKey:'Pix key', pixName:'Receiver name', pixCity:'City', pixAmount:'Amount (optional, leave empty for any amount)',
+ pixPlateSize:'Sign size', pixPayload:'Pix copy-and-paste code', scanToPay:'Point your camera and pay',
+ cardTitle:'Digital business card', cardName:'Your name', cardRole:'Role / what you do',
+ cardPhone:'Phone / WhatsApp', cardEmail:'Email', cardSite:'Website or Instagram', cardPdf:'Download card PDF',
+ cardQrHint:'Card QR: the client scans it and saves your contact.',
+ calcTitle:'Quick business calculators', calcSub:'Break-even point, markup vs margin and maximum discount without a loss.',
+ beTitle:'Break-even point', beFixed:'Monthly fixed costs', bePrice:'Average selling price',
+ beVar:'Variable cost per sale', beResult:'Sales per month to break even', beRevenue:'Minimum monthly revenue',
+ beError:'The price must be higher than the variable cost per sale.',
+ mmTitle:'Markup vs margin', mmCost:'Cost', mmMarkup:'Markup (%)', mmMargin:'Margin (%)', mmPrice:'Resulting price',
+ mmHint:'A 100% markup on cost is a 50% margin on price. Mixing the two up is the classic pricing mistake.',
+ mdTitle:'Maximum discount without a loss', mdPrice:'Current price', mdCost:'Total cost per unit',
+ mdMinMargin:'Minimum acceptable margin (%)', mdResult:'Maximum discount', mdFloor:'Minimum price',
+ docFooter:'Generated with BambuNegócio', page:'Page', of:'of',
+ quoteMsgHello:'Hello', quoteMsgIntro:'here is your quote', quoteMsgTotal:'Total', quoteMsgValid:'Valid until',
+ orderMsgIntro:'Hello! I would like to place an order:', remindMsg:'Hello {name}, how are you? Just a reminder about the open amount of {value} here at the shop. Message me when you can so we can arrange payment. Thank you!',
+ tplChargeText:'Hello {name}, how are you? Just a reminder about the amount of {value} due on {date}. If you already paid, please ignore this. Any questions, message me here. Thank you!',
+ tplAfterText:'Hello {name}! Thanks for your purchase. Did everything arrive OK? If you need anything, just message me. And if you can recommend us to a friend, it helps a lot!',
+ tplPromoText:'Hello {name}! This week we have {promo} at the shop, only until {date}. Want me to set yours aside?',
+ tplHelloText:'Hello! I found your contact and would like to know more about your products and services. Could you send me more information?',
+ brlNote:'Amounts shown in USD for reference; documents follow the Brazilian standard (BRL).'
+},
+es:{
+ heroTitle:'El mostrador de tu negocio, <span class="hl">gratis y sin registro</span>',
+ heroSub:'Presupuestos, recibos, etiquetas de envío, menú con QR, precios, caja y fiado para autónomos y tienditas. Todo corre en tu navegador: ningún dato sale del aparato.',
+ badgeFree:'100% gratis', badgeNoLogin:'Sin registro', badgeBrowser:'Corre en el navegador', badgeNoWatermark:'Sin marca de agua',
+ profileTitle:'Mi negocio', profileSub:'Completa una vez y los datos entran solos en todos los documentos.',
+ bizName:'Nombre del negocio', bizDoc:'Documento (CPF/CNPJ)', bizPhone:'WhatsApp del negocio', bizEmail:'Correo',
+ bizAddress:'Dirección', bizCity:'Ciudad/Estado', bizPix:'Clave Pix', bizLogo:'Logo (opcional)',
+ save:'Guardar', saved:'Guardado en este navegador', backupExport:'Exportar copia (JSON)', backupImport:'Importar copia',
+ profileHint:'Los datos quedan guardados solo en este navegador. Exporta la copia para cambiar de aparato o no perder nada.',
+ backupDone:'Copia descargada', backupImported:'Copia importada', backupError:'Archivo de copia inválido',
+ footerNote:'BambuNegócio es parte de la familia Bambu. Los documentos generados aquí no reemplazan la factura ni la asesoría contable. Las plantillas siguen el estándar brasileño.',
+ tabQuote:'Presupuesto', tabReceipt:'Recibo', tabService:'Orden y propuesta', tabLabel:'Etiqueta',
+ tabMenu:'Menú', tabPricing:'Precios', tabCash:'Caja y cambio', tabCredit:'Fiado',
+ tabWhats:'WhatsApp', tabPix:'Pix y tarjeta', tabCalc:'Calculadoras',
+ client:'Cliente', clientPhone:'WhatsApp del cliente', description:'Descripción', qty:'Cant.', unitPrice:'Precio unit.',
+ lineTotal:'Total', addItem:'+ Agregar ítem', subtotal:'Subtotal', discount:'Descuento',
+ discountType:'Tipo de descuento', percent:'%', amount:'Valor', freight:'Envío / entrega',
+ total:'Total', validity:'Validez (días)', conditions:'Condiciones y notas',
+ downloadPdf:'Descargar PDF', sendWhats:'Enviar por WhatsApp', copyText:'Copiar texto', copied:'¡Copiado!',
+ quoteTitle:'Generador de presupuesto', quoteSub:'Arma los ítems, revisa el total y descarga el PDF o mándalo directo al WhatsApp del cliente.',
+ quoteNumber:'Número de presupuesto', quoteDoc:'PRESUPUESTO', validUntil:'Válido hasta', date:'Fecha',
+ needBizName:'Completa el nombre del negocio en “Mi negocio” para que el documento salga completo.',
+ needPhone:'Indica un WhatsApp válido con código de área.',
+ receiptTitle:'Recibo', receiptSub:'Valor en letras automático. El PDF sale con dos copias en la misma hoja.',
+ receiptAmount:'Valor recibido', payer:'Recibí de', referringTo:'Por concepto de', payMethod:'Forma de pago',
+ pmPix:'Pix', pmCash:'Efectivo', pmCard:'Tarjeta', pmTransfer:'Transferencia', pmOther:'Otro',
+ receiptCity:'Ciudad', signature:'Firma (nombre de quien recibe)', receiptDoc:'RECIBO',
+ receivedFrom:'Recibí de', amountWords:'la suma de', copyLabel:'copia',
+ serviceTitle:'Orden de servicio y propuesta', serviceSub:'Dos documentos simples en PDF, con los datos de tu negocio arriba.',
+ osTab:'Orden de servicio', propTab:'Propuesta comercial',
+ osEquipment:'Equipo / servicio', osProblem:'Problema reportado', osDone:'Trabajo realizado',
+ osDeadline:'Plazo', osWarranty:'Garantía', osValue:'Valor total', osDoc:'ORDEN DE SERVICIO',
+ propTitleField:'Título de la propuesta', propScope:'Alcance del trabajo', propValue:'Inversión',
+ propDeadline:'Plazo de entrega', propConditions:'Condiciones de pago', propDoc:'PROPUESTA COMERCIAL',
+ labelTitle:'Etiqueta de envío', labelSub:'El remitente viene de tu registro. Elige el tamaño y descarga el PDF listo para imprimir y pegar.',
+ recipient:'Destinatario', recipName:'Nombre del destinatario', recipAddress:'Dirección completa',
+ recipCep:'Código postal', recipCity:'Ciudad/Estado', tracking:'Código de rastreo (opcional)',
+ labelSize:'Tamaño de la etiqueta', labelA4:'Hoja A4 con 4 etiquetas', sender:'Remitente', toLabel:'DESTINATARIO',
+ menuTitle:'Menú / catálogo con QR', menuSub:'Registra los ítems. El cliente elige las cantidades aquí y el pedido sale armado en el WhatsApp del negocio. El QR acompaña el pedido.',
+ menuName:'Nombre del ítem', menuCategory:'Categoría', menuPrice:'Precio', menuPhoto:'Foto (opcional)',
+ addMenuItem:'+ Agregar al menú', menuPdf:'Descargar menú en PDF', orderTitle:'Pedido',
+ orderEmpty:'Elige las cantidades en los ítems de arriba.', orderTotal:'Total del pedido',
+ sendOrder:'Mandar pedido por WhatsApp', menuQrHint:'QR del pedido: apunta la cámara y WhatsApp se abre con el pedido listo.',
+ menuEmpty:'Aún no hay ítems. Agrega el primero arriba.', remove:'Quitar',
+ pricingTitle:'Precios', pricingSub:'Descubre el precio que cubre costo, impuestos y tasas y todavía deja el margen que quieres.',
+ cost:'Costo del producto', fixedUnit:'Costo fijo por unidad (empaque etc.)', taxPct:'Impuestos (%)',
+ cardPct:'Tasa de tarjeta / terminal (%)', mktPct:'Comisión del marketplace (%)', marginPct:'Margen de ganancia deseado (%)',
+ sellPrice:'Precio de venta sugerido', profitUnit:'Ganancia por unidad', feesTotal:'Impuestos y tasas por unidad',
+ pricingError:'Impuestos, tasas y margen suman más de 100%. Reduce algún porcentaje.',
+ feesTableTitle:'Tasas de referencia (aproximadas)', feesTableSub:'Valores típicos practicados en Brasil en 2026, solo como base. La tasa cambia por plan, volumen y plazo de cobro: confirma tu tasa actual en la app de la terminal o del marketplace antes de poner precios.',
+ feeChannel:'Canal', feeRange:'Tasa típica',
+ pricingExample:'Ejemplo: costo de 50, impuesto de 6%, tarjeta 3,5% y margen de 30% dan un precio cerca de 82,64.',
+ cashTitle:'Cambio y cierre de caja', cashSub:'Cambio con el desglose en billetes y monedas, y el cierre del día sin cuentas mentales.',
+ changeTitle:'Calculadora de cambio', saleTotal:'Valor de la compra', received:'Valor recibido', change:'Cambio',
+ changeMissing:'Faltan', closeTitle:'Cierre del día', openCash:'Fondo de caja inicial',
+ inCash:'Entradas en efectivo', inPix:'Entradas por Pix', inCard:'Entradas con tarjeta', inOther:'Otras entradas',
+ sangria:'Retiros de caja', countedCash:'Efectivo contado en el cajón',
+ expectedCash:'Efectivo esperado en el cajón', dayTotal:'Total vendido en el día', difference:'Diferencia',
+ diffOk:'La caja cuadró perfecto.', diffShort:'Falta en la caja.', diffOver:'Sobró en la caja.',
+ creditTitle:'Fiado / libreta', creditSub:'Quién debe, cuánto debe y recordatorio amable por WhatsApp. Guardado en este navegador, con copia en el panel “Mi negocio”.',
+ creditName:'Nombre del cliente', creditPhone:'WhatsApp (opcional)', addClient:'Agregar cliente',
+ entryDesc:'Descripción del movimiento', entryAmount:'Valor', entryDebt:'Fiado (debe)', entryPay:'Pago',
+ addEntry:'Registrar', balance:'Saldo deudor', remind:'Cobrar por WhatsApp', noClients:'Aún no hay clientes en la libreta.',
+ paidUp:'Al día', deleteClient:'Eliminar cliente', entries:'movimientos',
+ whatsTitle:'Enlace y mensajes de WhatsApp', whatsSub:'Plantillas listas y editables. Genera el enlace, cópialo y pégalo donde quieras: Instagram, Google, etiqueta, bio.',
+ whatsPhone:'Número con código de área', whatsTemplate:'Plantilla de mensaje', whatsMessage:'Mensaje (edita a gusto)',
+ tplCharge:'Cobro amable', tplAfter:'Posventa', tplPromo:'Promoción', tplHello:'Primer contacto',
+ whatsLink:'Tu enlace', openLink:'Abrir en WhatsApp',
+ pixTitle:'Cartel Pix y tarjeta de visita', pixSub:'Cartel para el mostrador con QR Pix válido y tarjeta digital con QR que guarda tu contacto en el celular del cliente.',
+ pixKey:'Clave Pix', pixName:'Nombre del receptor', pixCity:'Ciudad', pixAmount:'Valor (opcional, vacío para valor libre)',
+ pixPlateSize:'Tamaño del cartel', pixPayload:'Pix copia y pega', scanToPay:'Apunta la cámara y paga',
+ cardTitle:'Tarjeta de visita digital', cardName:'Tu nombre', cardRole:'Cargo / a qué te dedicas',
+ cardPhone:'Teléfono / WhatsApp', cardEmail:'Correo', cardSite:'Sitio o Instagram', cardPdf:'Descargar tarjeta en PDF',
+ cardQrHint:'QR de la tarjeta: el cliente lo escanea y guarda tu contacto.',
+ calcTitle:'Calculadoras rápidas del negocio', calcSub:'Punto de equilibrio, markup x margen y descuento máximo sin pérdida.',
+ beTitle:'Punto de equilibrio', beFixed:'Costos fijos del mes', bePrice:'Precio medio de venta',
+ beVar:'Costo variable por venta', beResult:'Ventas por mes para empatar', beRevenue:'Facturación mínima en el mes',
+ beError:'El precio debe ser mayor que el costo variable por venta.',
+ mmTitle:'Markup x margen', mmCost:'Costo', mmMarkup:'Markup (%)', mmMargin:'Margen (%)', mmPrice:'Precio resultante',
+ mmHint:'Un markup de 100% sobre el costo es un margen de 50% sobre el precio. Confundirlos es el error clásico de precios.',
+ mdTitle:'Descuento máximo sin pérdida', mdPrice:'Precio actual', mdCost:'Costo total por unidad',
+ mdMinMargin:'Margen mínimo aceptable (%)', mdResult:'Descuento máximo', mdFloor:'Precio mínimo',
+ docFooter:'Generado con BambuNegócio', page:'Página', of:'de',
+ quoteMsgHello:'Hola', quoteMsgIntro:'aquí va tu presupuesto', quoteMsgTotal:'Total', quoteMsgValid:'Válido hasta',
+ orderMsgIntro:'¡Hola! Quiero hacer un pedido:', remindMsg:'Hola {name}, ¿cómo estás? Te recuerdo el valor de {value} pendiente aquí en la tienda. Cuando puedas, escríbeme para acordar el pago. ¡Gracias!',
+ tplChargeText:'Hola {name}, ¿cómo estás? Te recuerdo el valor de {value} que vence el {date}. Si ya pagaste, ignora este mensaje. Cualquier duda, escríbeme por aquí. ¡Gracias!',
+ tplAfterText:'¡Hola {name}! Gracias por tu compra. ¿Llegó todo bien? Si necesitas algo, escríbeme. Y si puedes recomendarnos a un amigo, ¡ayuda muchísimo!',
+ tplPromoText:'¡Hola {name}! Esta semana hay {promo} en la tienda, solo hasta el {date}. ¿Quieres que te aparte el tuyo?',
+ tplHelloText:'¡Hola! Vi tu contacto y quiero saber más sobre los productos y servicios. ¿Puedes pasarme más información?',
+ brlNote:'Valores en euros como referencia; los documentos siguen el estándar brasileño (BRL).'
+}};
+var LANG = 'pt';
+function t(k){
+  if (T[LANG] && Object.prototype.hasOwnProperty.call(T[LANG], k)) return T[LANG][k];
+  if (Object.prototype.hasOwnProperty.call(T.pt, k)) return T.pt[k];
+  return k;
+}
+
+/* ============ pure helpers (tested) ============ */
+function round2(v){ return Math.round((Number(v)||0)*100)/100; }
+function calcQuote(items, discount, discountType, freight){
+  var subtotal = 0;
+  items.forEach(function(it){ subtotal += (Number(it.qty)||0) * (Number(it.price)||0); });
+  subtotal = round2(subtotal);
+  var disc = discountType === 'pct' ? round2(subtotal * (Number(discount)||0) / 100) : round2(discount);
+  if (disc > subtotal) disc = subtotal;
+  var fr = round2(freight);
+  return { subtotal: subtotal, discount: disc, freight: fr, total: round2(subtotal - disc + fr) };
+}
+function calcPricing(cost, fixedUnit, taxPct, cardPct, mktPct, marginPct){
+  var pctSum = (Number(taxPct)||0) + (Number(cardPct)||0) + (Number(mktPct)||0) + (Number(marginPct)||0);
+  if (pctSum >= 100) return null;
+  var base = (Number(cost)||0) + (Number(fixedUnit)||0);
+  var price = base / (1 - pctSum/100);
+  return {
+    price: round2(price),
+    profit: round2(price * (Number(marginPct)||0) / 100),
+    fees: round2(price * ((Number(taxPct)||0)+(Number(cardPct)||0)+(Number(mktPct)||0)) / 100),
+    base: round2(base)
+  };
+}
+function crc16(str){
+  var crc = 0xFFFF;
+  for (var i = 0; i < str.length; i++){
+    crc ^= (str.charCodeAt(i) << 8);
+    for (var j = 0; j < 8; j++){
+      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+      crc &= 0xFFFF;
+    }
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+function emv(id, value){ return id + String(value.length).padStart(2,'0') + value; }
+function pixNormalize(s, max){
+  return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^A-Za-z0-9 ]/g,'').replace(/\s+/g,' ').trim().slice(0, max) || 'Recebedor';
+}
+function pixPayload(key, name, city, amount, txid){
+  var gui = emv('00','br.gov.bcb.pix') + emv('01', String(key||'').trim());
+  var p = emv('00','01') + emv('26', gui) + emv('52','0000') + emv('53','986');
+  if (amount && Number(amount) > 0) p += emv('54', Number(amount).toFixed(2));
+  p += emv('58','BR') + emv('59', pixNormalize(name,25)) + emv('60', pixNormalize(city,15));
+  var tx = String(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25) || '***';
+  p += emv('62', emv('05', tx)) + '6304';
+  return p + crc16(p);
+}
+/* ---- amount in words ---- */
+var WORDS = {
+pt:{u:['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'],
+    d:['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'],
+    c:['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'],
+    hundred:'cem', and:' e ', thousand:'mil', million:['milhão','milhões'], billion:['bilhão','bilhões'],
+    cur:['real','reais'], cent:['centavo','centavos'], of:' de ', zero:'zero'},
+en:{u:['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],
+    d:['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'],
+    c:['','one hundred','two hundred','three hundred','four hundred','five hundred','six hundred','seven hundred','eight hundred','nine hundred'],
+    hundred:'one hundred', and:' ', thousand:'thousand', million:['million','million'], billion:['billion','billion'],
+    cur:['dollar','dollars'], cent:['cent','cents'], of:' ', zero:'zero'},
+es:{u:['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve'],
+    d:['','','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'],
+    c:['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'],
+    hundred:'cien', and:' y ', thousand:'mil', million:['millón','millones'], billion:['mil millones','mil millones'],
+    cur:['euro','euros'], cent:['céntimo','céntimos'], of:' de ', zero:'cero'}
+};
+function wordsUnder1000(n, w, lang){
+  if (n === 0) return '';
+  if (n === 100) return w.hundred;
+  var parts = [];
+  var h = Math.floor(n/100), rest = n % 100;
+  if (h) parts.push(w.c[h]);
+  if (rest){
+    if (rest < 20) parts.push(w.u[rest]);
+    else {
+      var d = Math.floor(rest/10), u = rest % 10;
+      if (!u) parts.push(w.d[d]);
+      else if (lang === 'en') parts.push(w.d[d] + '-' + w.u[u]);
+      else parts.push(w.d[d] + w.and + w.u[u]);
+    }
+  }
+  return parts.join(lang === 'pt' ? w.and : ' ');
+}
+function numberInWords(n, lang){
+  var w = WORDS[lang] || WORDS.pt;
+  n = Math.floor(Math.abs(n));
+  if (n === 0) return w.zero;
+  var groups = [];
+  var scales = [null, w.thousand, w.million, w.billion];
+  var g = 0;
+  while (n > 0){
+    var chunk = n % 1000;
+    if (chunk){
+      var txt;
+      if (g === 0) txt = wordsUnder1000(chunk, w, lang);
+      else if (g === 1) txt = (chunk === 1 && lang !== 'en') ? w.thousand : wordsUnder1000(chunk, w, lang) + ' ' + w.thousand;
+      else txt = wordsUnder1000(chunk, w, lang) + ' ' + scales[g][chunk === 1 ? 0 : 1];
+      groups.unshift({txt: txt, chunk: chunk, g: g});
+    }
+    n = Math.floor(n/1000); g++;
+  }
+  var out = groups[0].txt;
+  for (var i = 1; i < groups.length; i++){
+    var sep;
+    if (lang === 'en') sep = ', ';
+    else if (groups[i].g > 0) sep = ', ';
+    else sep = (groups[i].chunk < 100 || groups[i].chunk % 100 === 0) ? w.and : ' ';
+    out += sep + groups[i].txt;
+  }
+  return out;
+}
+function amountInWords(value, lang){
+  var w = WORDS[lang] || WORDS.pt;
+  var v = round2(Math.abs(Number(value)||0));
+  var intPart = Math.floor(v), cents = Math.round((v - intPart) * 100);
+  var parts = [];
+  if (intPart > 0 || cents === 0){
+    var cur = intPart === 1 ? w.cur[0] : w.cur[1];
+    var needsOf = intPart >= 1000000 && intPart % 1000000 === 0;
+    parts.push(numberInWords(intPart, lang) + (needsOf ? w.of : ' ') + cur);
+  }
+  if (cents > 0){
+    parts.push(numberInWords(cents, lang) + ' ' + (cents === 1 ? w.cent[0] : w.cent[1]));
+  }
+  return parts.join(w.and === ' ' ? ' and ' : w.and);
+}
+function changeBreakdown(change){
+  var denoms = [200,100,50,20,10,5,2,1,0.5,0.25,0.1,0.05,0.01];
+  var rest = Math.round((Number(change)||0) * 100);
+  var out = [];
+  denoms.forEach(function(d){
+    var cents = Math.round(d*100);
+    var q = Math.floor(rest / cents);
+    if (q > 0){ out.push({value: d, qty: q}); rest -= q * cents; }
+  });
+  return out;
+}
+function waNumber(raw){
+  var digits = String(raw||'').replace(/\D/g,'');
+  if (digits.length === 10 || digits.length === 11) digits = '55' + digits;
+  return digits;
+}
+function waLink(phone, message){
+  var n = waNumber(phone);
+  return 'https://wa.me/' + n + (message ? '?text=' + encodeURIComponent(message) : '');
+}
+
+/* ============ state & storage ============ */
+var LS_KEY = 'bambunegocio-v1';
+var state = { profile:{name:'',doc:'',phone:'',email:'',address:'',city:'',pix:'',logo:''},
+              menu:[], clients:[], lang:null };
+try {
+  var saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+  if (saved && typeof saved === 'object') state = Object.assign(state, saved);
+} catch(e){}
+function persist(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(id){ var el = $(id); return el ? (parseFloat(String(el.value).replace(',','.')) || 0) : 0; }
+function val(id){ var el = $(id); return el ? el.value.trim() : ''; }
+var CURRENCIES = { pt:['pt-BR','BRL'], en:['en-US','USD'], es:['es-ES','EUR'] };
+function money(v){
+  var c = CURRENCIES[LANG] || CURRENCIES.pt;
+  return new Intl.NumberFormat(c[0], {style:'currency', currency:c[1]}).format(Number(v)||0);
+}
+function moneyBRL(v){ return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(v)||0); }
+function fmtDate(d){
+  var loc = LANG === 'pt' ? 'pt-BR' : LANG === 'es' ? 'es-ES' : 'en-US';
+  return d.toLocaleDateString(loc);
+}
+var toastTimer = null;
+function toast(msg){
+  var el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+}
+function copyText(text){
+  function done(){ toast(t('copied')); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+function downloadBlob(blob, filename){
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+
+/* ============ views markup ============ */
+function field(labelKey, inner){
+  return '<div><label class="f-label" data-i18n="' + labelKey + '"></label>' + inner + '</div>';
+}
+function inp(id, type, extra){
+  return '<input type="' + (type||'text') + '" id="' + id + '"' + (extra||'') + '>';
+}
+function numInp(id, step){ return inp(id, 'number', ' min="0" step="' + (step||'0.01') + '" inputmode="decimal"'); }
+
+var VIEWS = [
+{id:'quote', tab:'tabQuote', html:
+ '<section class="view" data-view="quote"><div class="panel">' +
+ '<h2 data-i18n="quoteTitle"></h2><p class="sub" data-i18n="quoteSub"></p>' +
+ '<div class="grid">' +
+   field('client', inp('qClient')) + field('clientPhone', inp('qPhone','tel',' placeholder="(15) 99999-9999"')) +
+   field('quoteNumber', inp('qNumber')) + field('validity', numInp('qValidity','1')) +
+ '</div>' +
+ '<div style="margin-top:18px"><div class="items-head"><span data-i18n="description"></span><span data-i18n="qty"></span><span data-i18n="unitPrice"></span><span data-i18n="lineTotal"></span><span></span></div>' +
+ '<div id="qItems"></div>' +
+ '<button class="btn small" id="qAdd" data-i18n="addItem"></button></div>' +
+ '<div class="grid3" style="margin-top:16px">' +
+   field('discount', numInp('qDiscount')) +
+   '<div><label class="f-label" data-i18n="discountType"></label><select id="qDiscountType"><option value="pct" data-i18n="percent"></option><option value="amount" data-i18n="amount"></option></select></div>' +
+   field('freight', numInp('qFreight')) +
+ '</div>' +
+ '<div style="margin-top:14px">' + field('conditions', '<textarea id="qConditions"></textarea>') + '</div>' +
+ '<div class="result" id="qResult"></div>' +
+ '<div class="btn-row"><button class="btn primary" id="qPdf" data-i18n="downloadPdf"></button>' +
+ '<button class="btn wa" id="qWhats" data-i18n="sendWhats"></button>' +
+ '<button class="btn" id="qCopy" data-i18n="copyText"></button></div>' +
+ '</div></section>'},
+
+{id:'receipt', tab:'tabReceipt', html:
+ '<section class="view" data-view="receipt"><div class="panel">' +
+ '<h2 data-i18n="receiptTitle"></h2><p class="sub" data-i18n="receiptSub"></p>' +
+ '<div class="grid">' +
+   field('receiptAmount', numInp('rAmount')) + field('payer', inp('rPayer')) +
+   field('referringTo', inp('rReferring')) +
+   '<div><label class="f-label" data-i18n="payMethod"></label><select id="rMethod">' +
+     '<option value="pmPix" data-i18n="pmPix"></option><option value="pmCash" data-i18n="pmCash"></option>' +
+     '<option value="pmCard" data-i18n="pmCard"></option><option value="pmTransfer" data-i18n="pmTransfer"></option>' +
+     '<option value="pmOther" data-i18n="pmOther"></option></select></div>' +
+   field('receiptCity', inp('rCity')) + field('date', inp('rDate','date')) +
+   field('signature', inp('rSignature')) +
+ '</div>' +
+ '<div class="result" id="rWords"></div>' +
+ '<div class="btn-row"><button class="btn primary" id="rPdf" data-i18n="downloadPdf"></button></div>' +
+ '</div></section>'},
+
+{id:'service', tab:'tabService', html:
+ '<section class="view" data-view="service"><div class="panel">' +
+ '<h2 data-i18n="serviceTitle"></h2><p class="sub" data-i18n="serviceSub"></p>' +
+ '<div class="seg" id="svcSeg"><button data-svc="os" aria-pressed="true" data-i18n="osTab"></button>' +
+ '<button data-svc="prop" aria-pressed="false" data-i18n="propTab"></button></div>' +
+ '<div id="svcOs"><div class="grid">' +
+   field('client', inp('osClient')) + field('osEquipment', inp('osEquipment')) +
+   field('osDeadline', inp('osDeadline')) + field('osWarranty', inp('osWarranty')) +
+   field('osValue', numInp('osValue')) +
+ '</div><div style="margin-top:14px" class="grid">' +
+   field('osProblem', '<textarea id="osProblem"></textarea>') +
+   field('osDone', '<textarea id="osDone"></textarea>') +
+ '</div></div>' +
+ '<div id="svcProp" hidden><div class="grid">' +
+   field('client', inp('prClient')) + field('propTitleField', inp('prTitle')) +
+   field('propValue', numInp('prValue')) + field('propDeadline', inp('prDeadline')) +
+ '</div><div style="margin-top:14px" class="grid">' +
+   field('propScope', '<textarea id="prScope"></textarea>') +
+   field('propConditions', '<textarea id="prConditions"></textarea>') +
+ '</div></div>' +
+ '<div class="btn-row"><button class="btn primary" id="svcPdf" data-i18n="downloadPdf"></button></div>' +
+ '</div></section>'},
+
+{id:'label', tab:'tabLabel', html:
+ '<section class="view" data-view="label"><div class="panel">' +
+ '<h2 data-i18n="labelTitle"></h2><p class="sub" data-i18n="labelSub"></p>' +
+ '<div class="grid">' +
+   field('recipName', inp('lbName')) + field('recipAddress', inp('lbAddress')) +
+   field('recipCep', inp('lbCep')) + field('recipCity', inp('lbCity')) +
+   field('tracking', inp('lbTracking')) +
+   '<div><label class="f-label" data-i18n="labelSize"></label><select id="lbSize">' +
+     '<option value="100x150">100 × 150 mm</option><option value="100x100">100 × 100 mm</option>' +
+     '<option value="a4" data-i18n="labelA4"></option></select></div>' +
+ '</div>' +
+ '<div class="btn-row"><button class="btn primary" id="lbPdf" data-i18n="downloadPdf"></button></div>' +
+ '</div></section>'},
+
+{id:'menu', tab:'tabMenu', html:
+ '<section class="view" data-view="menu"><div class="panel">' +
+ '<h2 data-i18n="menuTitle"></h2><p class="sub" data-i18n="menuSub"></p>' +
+ '<div class="grid">' +
+   field('menuName', inp('mnName')) + field('menuCategory', inp('mnCategory')) +
+   field('menuPrice', numInp('mnPrice')) + field('menuPhoto', inp('mnPhoto','file',' accept="image/*"')) +
+ '</div>' +
+ '<div class="btn-row"><button class="btn" id="mnAdd" data-i18n="addMenuItem"></button>' +
+ '<button class="btn primary" id="mnPdf" data-i18n="menuPdf"></button></div>' +
+ '<div id="mnList" style="margin-top:18px"></div>' +
+ '</div>' +
+ '<div class="panel"><h2 data-i18n="orderTitle"></h2>' +
+ '<div class="result" id="mnOrder"></div>' +
+ '<div class="grid" style="margin-top:16px;align-items:start">' +
+   '<div class="qr-box"><canvas id="mnQr" width="220" height="220"></canvas><p class="hint" data-i18n="menuQrHint"></p></div>' +
+   '<div><div class="btn-row" style="margin-top:0"><button class="btn wa" id="mnSend" data-i18n="sendOrder"></button>' +
+   '<button class="btn" id="mnCopy" data-i18n="copyText"></button></div></div>' +
+ '</div></div></section>'},
+
+{id:'pricing', tab:'tabPricing', html:
+ '<section class="view" data-view="pricing"><div class="panel">' +
+ '<h2 data-i18n="pricingTitle"></h2><p class="sub" data-i18n="pricingSub"></p>' +
+ '<div class="grid3">' +
+   field('cost', numInp('pcCost')) + field('fixedUnit', numInp('pcFixed')) + field('taxPct', numInp('pcTax')) +
+   field('cardPct', numInp('pcCard')) + field('mktPct', numInp('pcMkt')) + field('marginPct', numInp('pcMargin')) +
+ '</div>' +
+ '<div class="result" id="pcResult"></div>' +
+ '<p class="hint" data-i18n="pricingExample"></p>' +
+ '</div>' +
+ '<div class="panel"><h2 data-i18n="feesTableTitle"></h2><p class="sub" data-i18n="feesTableSub"></p>' +
+ '<div style="overflow-x:auto"><table class="data"><thead><tr><th data-i18n="feeChannel"></th><th class="num" data-i18n="feeRange"></th></tr></thead>' +
+ '<tbody id="feesBody"></tbody></table></div></div></section>'},
+
+{id:'cash', tab:'tabCash', html:
+ '<section class="view" data-view="cash"><div class="panel">' +
+ '<h2 data-i18n="cashTitle"></h2><p class="sub" data-i18n="cashSub"></p>' +
+ '<h3 data-i18n="changeTitle"></h3><div class="grid">' +
+   field('saleTotal', numInp('chTotal')) + field('received', numInp('chReceived')) +
+ '</div><div class="result" id="chResult"></div>' +
+ '<h3 style="margin-top:28px" data-i18n="closeTitle"></h3><div class="grid3">' +
+   field('openCash', numInp('clOpen')) + field('inCash', numInp('clCash')) + field('inPix', numInp('clPix')) +
+   field('inCard', numInp('clCard')) + field('inOther', numInp('clOther')) + field('sangria', numInp('clSangria')) +
+   field('countedCash', numInp('clCounted')) +
+ '</div><div class="result" id="clResult"></div>' +
+ '</div></section>'},
+
+{id:'credit', tab:'tabCredit', html:
+ '<section class="view" data-view="credit"><div class="panel">' +
+ '<h2 data-i18n="creditTitle"></h2><p class="sub" data-i18n="creditSub"></p>' +
+ '<div class="grid">' + field('creditName', inp('crName')) + field('creditPhone', inp('crPhone','tel')) + '</div>' +
+ '<div class="btn-row"><button class="btn primary" id="crAdd" data-i18n="addClient"></button></div>' +
+ '<div id="crList" style="margin-top:20px"></div>' +
+ '</div></section>'},
+
+{id:'whats', tab:'tabWhats', html:
+ '<section class="view" data-view="whats"><div class="panel">' +
+ '<h2 data-i18n="whatsTitle"></h2><p class="sub" data-i18n="whatsSub"></p>' +
+ '<div class="grid">' + field('whatsPhone', inp('waPhone','tel',' placeholder="(15) 99999-9999"')) +
+ '<div><label class="f-label" data-i18n="whatsTemplate"></label><select id="waTemplate">' +
+   '<option value="tplChargeText" data-i18n="tplCharge"></option>' +
+   '<option value="tplAfterText" data-i18n="tplAfter"></option>' +
+   '<option value="tplPromoText" data-i18n="tplPromo"></option>' +
+   '<option value="tplHelloText" data-i18n="tplHello"></option></select></div></div>' +
+ '<div style="margin-top:14px">' + field('whatsMessage', '<textarea id="waMessage" style="min-height:110px"></textarea>') + '</div>' +
+ '<div class="result"><div class="hint" data-i18n="whatsLink"></div><div id="waLinkOut" style="word-break:break-all;font-weight:600;margin-top:4px"></div></div>' +
+ '<div class="btn-row"><button class="btn" id="waCopy" data-i18n="copyText"></button>' +
+ '<a class="btn wa" id="waOpen" target="_blank" rel="noopener" data-i18n="openLink"></a></div>' +
+ '</div></section>'},
+
+{id:'pix', tab:'tabPix', html:
+ '<section class="view" data-view="pix"><div class="panel">' +
+ '<h2 data-i18n="pixTitle"></h2><p class="sub" data-i18n="pixSub"></p>' +
+ '<div class="grid">' +
+   field('pixKey', inp('pxKey')) + field('pixName', inp('pxName')) +
+   field('pixCity', inp('pxCity')) + field('pixAmount', numInp('pxAmount')) +
+   '<div><label class="f-label" data-i18n="pixPlateSize"></label><select id="pxSize">' +
+     '<option value="a4">A4</option><option value="a5">A5</option></select></div>' +
+ '</div>' +
+ '<div class="grid" style="margin-top:18px;align-items:start">' +
+   '<div class="qr-box"><canvas id="pxQr" width="240" height="240"></canvas><strong data-i18n="scanToPay"></strong></div>' +
+   '<div><label class="f-label" data-i18n="pixPayload"></label>' +
+   '<textarea id="pxPayload" readonly style="min-height:110px"></textarea>' +
+   '<div class="btn-row"><button class="btn" id="pxCopy" data-i18n="copyText"></button>' +
+   '<button class="btn primary" id="pxPdf" data-i18n="downloadPdf"></button></div></div>' +
+ '</div></div>' +
+ '<div class="panel"><h2 data-i18n="cardTitle"></h2>' +
+ '<div class="grid">' +
+   field('cardName', inp('cdName')) + field('cardRole', inp('cdRole')) +
+   field('cardPhone', inp('cdPhone','tel')) + field('cardEmail', inp('cdEmail','email')) +
+   field('cardSite', inp('cdSite')) +
+ '</div>' +
+ '<div class="grid" style="margin-top:18px;align-items:start">' +
+   '<div class="qr-box"><canvas id="cdQr" width="220" height="220"></canvas><p class="hint" data-i18n="cardQrHint"></p></div>' +
+   '<div class="btn-row" style="margin-top:0"><button class="btn primary" id="cdPdf" data-i18n="cardPdf"></button></div>' +
+ '</div></div></section>'},
+
+{id:'calc', tab:'tabCalc', html:
+ '<section class="view" data-view="calc">' +
+ '<div class="panel"><h2 data-i18n="calcTitle"></h2><p class="sub" data-i18n="calcSub"></p>' +
+ '<h3 data-i18n="beTitle"></h3><div class="grid3">' +
+   field('beFixed', numInp('beFixed')) + field('bePrice', numInp('bePrice')) + field('beVar', numInp('beVar')) +
+ '</div><div class="result" id="beResult"></div></div>' +
+ '<div class="panel"><h3 data-i18n="mmTitle"></h3><div class="grid3">' +
+   field('mmCost', numInp('mmCost')) + field('mmMarkup', numInp('mmMarkup')) + field('mmMargin', numInp('mmMargin')) +
+ '</div><div class="result" id="mmResult"></div><p class="hint" data-i18n="mmHint"></p></div>' +
+ '<div class="panel"><h3 data-i18n="mdTitle"></h3><div class="grid3">' +
+   field('mdPrice', numInp('mdPrice')) + field('mdCost', numInp('mdCost')) + field('mdMinMargin', numInp('mdMinMargin')) +
+ '</div><div class="result" id="mdResult"></div></div>' +
+ '</section>'}
+];
+
+var FEES = [
+ ['Pix (recebimento)', '0% – 1,19%'],
+ ['Débito (maquininhas: Stone, PagBank, Mercado Pago, SumUp, InfinitePay)', '0,75% – 1,99%'],
+ ['Crédito à vista', '2,69% – 4,99%'],
+ ['Crédito parcelado (por parcela, além da taxa base)', '+1,5% – 2,99%'],
+ ['Mercado Livre (comissão por venda)', '11% – 19%'],
+ ['Shopee (comissão + taxa de serviço)', '14% – 20%'],
+ ['Amazon Brasil (comissão por categoria)', '8% – 15%'],
+ ['iFood (plano entrega própria / entrega iFood)', '12% – 27%']
+];
+
+/* ============ i18n apply & tabs ============ */
+function applyI18n(){
+  document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : LANG;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('.qi-desc').forEach(function(el){ el.setAttribute('aria-label', t('description')); });
+  document.querySelectorAll('.qi-qty').forEach(function(el){ el.setAttribute('aria-label', t('qty')); });
+  document.querySelectorAll('.qi-price').forEach(function(el){ el.setAttribute('aria-label', t('unitPrice')); });
+  document.querySelectorAll('#qItems .icon-btn').forEach(function(el){ el.setAttribute('aria-label', t('remove')); });
+  document.querySelectorAll('label.f-label').forEach(function(label){
+    var control = label.parentElement.querySelector('input, select, textarea');
+    if (control && label.textContent){
+      control.setAttribute('aria-label', label.textContent);
+      if (control.id) label.htmlFor = control.id;
+    }
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){ el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.setAttribute('aria-pressed', String(b.dataset.lang === LANG));
+  });
+  var note = t('brlNote');
+  document.querySelectorAll('.brl-note').forEach(function(el){ el.remove(); });
+  if (note){
+    var p = document.createElement('p');
+    p.className = 'hint brl-note'; p.style.textAlign = 'center'; p.textContent = note;
+    document.querySelector('.hero').appendChild(p);
+  }
+}
+function buildTabs(){
+  var tabs = $('tabs'), views = $('views');
+  tabs.innerHTML = ''; views.innerHTML = '';
+  VIEWS.forEach(function(v, i){
+    var b = document.createElement('button');
+    b.className = 'tab'; b.dataset.view = v.id; b.dataset.i18n = v.tab;
+    b.setAttribute('aria-pressed', String(i === 0));
+    b.addEventListener('click', function(){ showView(v.id); });
+    tabs.appendChild(b);
+    views.insertAdjacentHTML('beforeend', v.html);
+  });
+  views.querySelector('[data-view="quote"]').classList.add('active');
+}
+function showView(id){
+  document.querySelectorAll('.view').forEach(function(v){
+    v.classList.toggle('active', v.dataset.view === id);
+  });
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.setAttribute('aria-pressed', String(b.dataset.view === id));
+  });
+}
+
+/* ============ QR drawing ============ */
+function drawQr(canvas, text){
+  if (!canvas || typeof qrcode === 'undefined') return;
+  var qr = qrcode(0, 'M');
+  qr.addData(text); qr.make();
+  var count = qr.getModuleCount();
+  var size = canvas.width, cell = size / (count + 8);
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#1a1206';
+  for (var r = 0; r < count; r++) for (var c = 0; c < count; c++){
+    if (qr.isDark(r, c)) ctx.fillRect((c + 4) * cell, (r + 4) * cell, Math.ceil(cell), Math.ceil(cell));
+  }
+}
+function qrDataUrl(text, size){
+  var canvas = document.createElement('canvas');
+  canvas.width = size || 480; canvas.height = size || 480;
+  drawQr(canvas, text);
+  return canvas.toDataURL('image/png');
+}
+
+/* ============ PDF helpers (jsPDF) ============ */
+function newPdf(format, orientation){
+  return new window.jspdf.jsPDF({unit:'mm', format: format || 'a4', orientation: orientation || 'portrait'});
+}
+function pdfHeader(doc, title, subtitle){
+  var p = state.profile, W = doc.internal.pageSize.getWidth();
+  var x = 15;
+  if (p.logo){
+    try { doc.addImage(p.logo, 'PNG', 15, 10, 22, 22, undefined, 'FAST'); x = 41; } catch(e){}
+  }
+  doc.setFillColor(122, 74, 8); doc.rect(0, 0, W, 4, 'F');
+  doc.setTextColor(36, 26, 12); doc.setFont('helvetica','bold'); doc.setFontSize(15);
+  doc.text(p.name || 'BambuNegócio', x, 17);
+  doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(90, 74, 48);
+  var lines = [];
+  if (p.doc) lines.push(p.doc);
+  if (p.address) lines.push(p.address + (p.city ? ' — ' + p.city : ''));
+  var contact = [p.phone, p.email].filter(Boolean).join('  ·  ');
+  if (contact) lines.push(contact);
+  lines.forEach(function(line, i){ doc.text(line, x, 22.5 + i * 4.6); });
+  doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(150, 96, 15);
+  doc.text(title, W - 15, 17, {align:'right'});
+  if (subtitle){
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(90, 74, 48);
+    doc.text(subtitle, W - 15, 23, {align:'right'});
+  }
+  doc.setDrawColor(224, 213, 191); doc.setLineWidth(0.4);
+  doc.line(15, 38, W - 15, 38);
+  return 46;
+}
+function pdfFooter(doc){
+  var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(150, 135, 105);
+  doc.text(t('docFooter'), W/2, H - 10, {align:'center'});
+}
+function pdfWrapped(doc, text, x, y, maxWidth, lineHeight){
+  var lines = doc.splitTextToSize(String(text || ''), maxWidth);
+  lines.forEach(function(line, i){ doc.text(line, x, y + i * (lineHeight || 5.2)); });
+  return y + lines.length * (lineHeight || 5.2);
+}
+function requireBiz(){
+  if (!state.profile.name){ toast(t('needBizName')); $('profilePanel').open = true; }
+}
+
+/* ============ profile & backup ============ */
+function fillProfile(){
+  var p = state.profile;
+  $('pfName').value = p.name; $('pfDoc').value = p.doc; $('pfPhone').value = p.phone;
+  $('pfEmail').value = p.email; $('pfAddress').value = p.address; $('pfCity').value = p.city;
+  $('pfPix').value = p.pix;
+  if (p.logo){ var img = $('pfLogoPreview'); img.src = p.logo; img.style.display = 'block'; }
+  if (!$('pxKey').value) $('pxKey').value = p.pix;
+  if (!$('pxName').value) $('pxName').value = p.name;
+  if (!$('pxCity').value) $('pxCity').value = (p.city || '').split('/')[0];
+  if (!$('rCity').value) $('rCity').value = (p.city || '').split('/')[0];
+  if (!$('rSignature').value) $('rSignature').value = p.name;
+  if (!$('cdName').value) $('cdName').value = p.name;
+  if (!$('cdPhone').value) $('cdPhone').value = p.phone;
+  if (!$('cdEmail').value) $('cdEmail').value = p.email;
+}
+function saveProfile(showToast){
+  var p = state.profile;
+  p.name = val('pfName'); p.doc = val('pfDoc'); p.phone = val('pfPhone');
+  p.email = val('pfEmail'); p.address = val('pfAddress'); p.city = val('pfCity'); p.pix = val('pfPix');
+  persist();
+  if (showToast) toast(t('saved'));
+  updatePix(); updateCard();
+}
+function readImageFile(file, cb){
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 480, scale = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      cb(canvas.toDataURL('image/png'));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ============ quote ============ */
+function addQuoteRow(desc, qty, price){
+  var row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML =
+    '<input type="text" class="qi-desc" aria-label="' + esc(t('description')) + '" value="' + esc(desc || '') + '">' +
+    '<input type="number" class="qi-qty" aria-label="' + esc(t('qty')) + '" min="0" step="1" inputmode="numeric" value="' + (qty == null ? 1 : qty) + '">' +
+    '<input type="number" class="qi-price" aria-label="' + esc(t('unitPrice')) + '" min="0" step="0.01" inputmode="decimal" value="' + (price == null ? '' : price) + '">' +
+    '<span class="line-total"></span>' +
+    '<button class="icon-btn" aria-label="' + esc(t('remove')) + '">×</button>';
+  row.querySelector('.icon-btn').addEventListener('click', function(){ row.remove(); updateQuote(); });
+  row.querySelectorAll('input').forEach(function(i){ i.addEventListener('input', updateQuote); });
+  $('qItems').appendChild(row);
+}
+function quoteItems(){
+  return Array.prototype.map.call(document.querySelectorAll('#qItems .item-row'), function(row){
+    return {
+      desc: row.querySelector('.qi-desc').value.trim(),
+      qty: parseFloat(row.querySelector('.qi-qty').value) || 0,
+      price: parseFloat(String(row.querySelector('.qi-price').value).replace(',','.')) || 0
+    };
+  }).filter(function(it){ return it.desc || it.price > 0; });
+}
+function quoteCalc(){
+  return calcQuote(quoteItems(), num('qDiscount'), $('qDiscountType').value, num('qFreight'));
+}
+function updateQuote(){
+  document.querySelectorAll('#qItems .item-row').forEach(function(row){
+    var q = parseFloat(row.querySelector('.qi-qty').value) || 0;
+    var p = parseFloat(String(row.querySelector('.qi-price').value).replace(',','.')) || 0;
+    row.querySelector('.line-total').textContent = money(q * p);
+  });
+  var c = quoteCalc();
+  $('qResult').innerHTML = '<table>' +
+    '<tr><td>' + t('subtotal') + '</td><td>' + money(c.subtotal) + '</td></tr>' +
+    (c.discount ? '<tr><td>' + t('discount') + '</td><td>− ' + money(c.discount) + '</td></tr>' : '') +
+    (c.freight ? '<tr><td>' + t('freight') + '</td><td>' + money(c.freight) + '</td></tr>' : '') +
+    '<tr class="total"><td>' + t('total') + '</td><td>' + money(c.total) + '</td></tr></table>';
+}
+function quoteValidDate(){
+  var days = Math.max(0, Math.round(num('qValidity')) || 0);
+  var d = new Date(); d.setDate(d.getDate() + days);
+  return d;
+}
+function quoteText(){
+  var c = quoteCalc(), items = quoteItems();
+  var lines = [t('quoteMsgHello') + (val('qClient') ? ' ' + val('qClient') : '') + ', ' + t('quoteMsgIntro') +
+    (state.profile.name ? ' — ' + state.profile.name : '') + ':'];
+  items.forEach(function(it){
+    lines.push('• ' + it.qty + '× ' + it.desc + ' — ' + money(it.qty * it.price));
+  });
+  if (c.discount) lines.push(t('discount') + ': − ' + money(c.discount));
+  if (c.freight) lines.push(t('freight') + ': ' + money(c.freight));
+  lines.push(t('quoteMsgTotal') + ': ' + money(c.total));
+  if (num('qValidity')) lines.push(t('quoteMsgValid') + ' ' + fmtDate(quoteValidDate()));
+  if (val('qConditions')) lines.push(val('qConditions'));
+  return lines.join('\n');
+}
+function quotePdf(){
+  requireBiz();
+  var doc = newPdf(), c = quoteCalc(), items = quoteItems();
+  var sub = (val('qNumber') ? 'Nº ' + val('qNumber') + '  ·  ' : '') + fmtDate(new Date());
+  var y = pdfHeader(doc, t('quoteDoc'), sub);
+  doc.setFontSize(11); doc.setTextColor(36,26,12);
+  if (val('qClient')){ doc.setFont('helvetica','bold'); doc.text(t('client') + ': ' + val('qClient'), 15, y); y += 7; }
+  var W = doc.internal.pageSize.getWidth();
+  doc.setFillColor(247, 234, 208); doc.rect(15, y - 5, W - 30, 8, 'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(10);
+  doc.text(t('description'), 17, y); doc.text(t('qty'), 128, y, {align:'right'});
+  doc.text(t('unitPrice'), 158, y, {align:'right'}); doc.text(t('lineTotal'), W - 17, y, {align:'right'});
+  y += 8; doc.setFont('helvetica','normal');
+  items.forEach(function(it){
+    var descLines = doc.splitTextToSize(it.desc, 100);
+    descLines.forEach(function(line, i){ doc.text(line, 17, y + i * 5); });
+    doc.text(String(it.qty), 128, y, {align:'right'});
+    doc.text(moneyBRL(it.price), 158, y, {align:'right'});
+    doc.text(moneyBRL(it.qty * it.price), W - 17, y, {align:'right'});
+    y += Math.max(6.5, descLines.length * 5 + 1.5);
+    if (y > 255){ doc.addPage(); y = 20; }
+  });
+  doc.setDrawColor(224,213,191); doc.line(110, y, W - 15, y); y += 7;
+  function totalRow(label, value, bold){
+    doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(bold ? 12 : 10.5);
+    doc.text(label, 158, y, {align:'right'}); doc.text(value, W - 17, y, {align:'right'}); y += 6.5;
+  }
+  totalRow(t('subtotal'), moneyBRL(c.subtotal));
+  if (c.discount) totalRow(t('discount'), '− ' + moneyBRL(c.discount));
+  if (c.freight) totalRow(t('freight'), moneyBRL(c.freight));
+  totalRow(t('total'), moneyBRL(c.total), true);
+  y += 4; doc.setFont('helvetica','normal'); doc.setFontSize(10.5);
+  if (num('qValidity')){ doc.text(t('validUntil') + ': ' + fmtDate(quoteValidDate()), 15, y); y += 6.5; }
+  if (val('qConditions')) y = pdfWrapped(doc, val('qConditions'), 15, y, W - 30);
+  if (state.profile.pix){ y += 3; doc.text('Pix: ' + state.profile.pix, 15, y); }
+  pdfFooter(doc);
+  doc.save('orcamento-' + (val('qNumber') || 'bambunegocio') + '.pdf');
+}
+
+/* ============ receipt ============ */
+function updateReceipt(){
+  var v = num('rAmount');
+  $('rWords').innerHTML = '<div class="big">' + money(v) + '</div>' +
+    '<p style="margin:6px 0 0">(' + esc(amountInWords(v, LANG)) + ')</p>';
+}
+function receiptBlock(doc, topY, copyNum){
+  var W = doc.internal.pageSize.getWidth(), p = state.profile;
+  var v = num('rAmount');
+  doc.setFillColor(122,74,8); doc.rect(0, topY, W, 3, 'F');
+  doc.setTextColor(36,26,12); doc.setFont('helvetica','bold'); doc.setFontSize(15);
+  doc.text(p.name || 'BambuNegócio', 15, topY + 13);
+  doc.setFontSize(10); doc.setFont('helvetica','normal'); doc.setTextColor(90,74,48);
+  var info = [p.doc, p.phone].filter(Boolean).join('  ·  ');
+  if (info) doc.text(info, 15, topY + 19);
+  doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(150,96,15);
+  doc.text(t('receiptDoc'), W - 15, topY + 13, {align:'right'});
+  doc.setFontSize(10); doc.setFont('helvetica','normal'); doc.setTextColor(90,74,48);
+  doc.text(copyNum + 'ª ' + t('copyLabel'), W - 15, topY + 19, {align:'right'});
+  doc.setFontSize(12); doc.setTextColor(36,26,12);
+  var dateVal = $('rDate').value ? new Date($('rDate').value + 'T12:00:00') : new Date();
+  var body = t('receivedFrom') + ' ' + (val('rPayer') || '________________') + ' ' +
+    t('amountWords') + ' ' + moneyBRL(v) + ' (' + amountInWords(v, LANG) + ')' +
+    (val('rReferring') ? ', ' + t('referringTo').toLowerCase() + ' ' + val('rReferring') : '') +
+    '. ' + t('payMethod') + ': ' + t($('rMethod').value) + '.';
+  var y = pdfWrapped(doc, body, 15, topY + 32, W - 30, 6.2);
+  y += 8;
+  doc.text((val('rCity') || '') + (val('rCity') ? ', ' : '') + fmtDate(dateVal) + '.', 15, y);
+  y += 22;
+  doc.setDrawColor(120,100,70); doc.line(15, y, 95, y);
+  doc.setFontSize(10.5);
+  doc.text(val('rSignature') || p.name || '', 15, y + 6);
+  if (p.doc) doc.text(p.doc, 15, y + 11.5);
+}
+function receiptPdf(){
+  requireBiz();
+  var doc = newPdf();
+  receiptBlock(doc, 0, 1);
+  var H = doc.internal.pageSize.getHeight();
+  doc.setDrawColor(180,165,130); doc.setLineDashPattern([2,2], 0);
+  doc.line(10, H/2, doc.internal.pageSize.getWidth() - 10, H/2);
+  doc.setLineDashPattern([], 0);
+  receiptBlock(doc, H/2 + 4, 2);
+  doc.save('recibo.pdf');
+}
+
+/* ============ service order & proposal ============ */
+var svcMode = 'os';
+function docField(doc, label, value, y, W){
+  if (!value) return y;
+  doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(150,96,15);
+  doc.text(label, 15, y); y += 5.5;
+  doc.setFont('helvetica','normal'); doc.setFontSize(11.5); doc.setTextColor(36,26,12);
+  y = pdfWrapped(doc, value, 15, y, W - 30, 5.8);
+  return y + 5;
+}
+function servicePdf(){
+  requireBiz();
+  var doc = newPdf(), W = doc.internal.pageSize.getWidth();
+  var y;
+  if (svcMode === 'os'){
+    y = pdfHeader(doc, t('osDoc'), fmtDate(new Date()));
+    y = docField(doc, t('client'), val('osClient'), y, W);
+    y = docField(doc, t('osEquipment'), val('osEquipment'), y, W);
+    y = docField(doc, t('osProblem'), val('osProblem'), y, W);
+    y = docField(doc, t('osDone'), val('osDone'), y, W);
+    y = docField(doc, t('osDeadline'), val('osDeadline'), y, W);
+    y = docField(doc, t('osWarranty'), val('osWarranty'), y, W);
+    if (num('osValue')) y = docField(doc, t('osValue'), moneyBRL(num('osValue')), y, W);
+    pdfFooter(doc);
+    doc.save('ordem-de-servico.pdf');
+  } else {
+    y = pdfHeader(doc, t('propDoc'), fmtDate(new Date()));
+    y = docField(doc, t('client'), val('prClient'), y, W);
+    if (val('prTitle')){
+      doc.setFont('helvetica','bold'); doc.setFontSize(15); doc.setTextColor(36,26,12);
+      y = pdfWrapped(doc, val('prTitle'), 15, y, W - 30, 7) + 5;
+    }
+    y = docField(doc, t('propScope'), val('prScope'), y, W);
+    if (num('prValue')) y = docField(doc, t('propValue'), moneyBRL(num('prValue')), y, W);
+    y = docField(doc, t('propDeadline'), val('prDeadline'), y, W);
+    y = docField(doc, t('propConditions'), val('prConditions'), y, W);
+    pdfFooter(doc);
+    doc.save('proposta.pdf');
+  }
+}
+
+/* ============ shipping label ============ */
+function labelBlock(doc, x, y, w, h){
+  var p = state.profile;
+  doc.setDrawColor(150,130,95); doc.setLineWidth(0.4);
+  doc.roundedRect(x, y, w, h, 3, 3);
+  var cy = y + 8;
+  doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(150,96,15);
+  doc.text(t('sender').toUpperCase(), x + 5, cy); cy += 4.8;
+  doc.setTextColor(36,26,12); doc.setFontSize(10);
+  doc.text(p.name || '', x + 5, cy); cy += 4.6;
+  doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(90,74,48);
+  if (p.address){ cy = pdfWrapped(doc, p.address + (p.city ? ' — ' + p.city : ''), x + 5, cy, w - 10, 4.4); }
+  if (p.phone){ doc.text(p.phone, x + 5, cy); cy += 4.6; }
+  cy += 2;
+  doc.setDrawColor(224,213,191); doc.line(x + 5, cy, x + w - 5, cy); cy += 6;
+  doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(150,96,15);
+  doc.text(t('toLabel'), x + 5, cy); cy += 5.4;
+  doc.setTextColor(36,26,12); doc.setFontSize(13);
+  cy = pdfWrapped(doc, val('lbName'), x + 5, cy, w - 10, 6);
+  doc.setFont('helvetica','normal'); doc.setFontSize(11);
+  cy = pdfWrapped(doc, val('lbAddress'), x + 5, cy + 1, w - 10, 5.4);
+  var cityLine = [val('lbCity'), val('lbCep') ? 'CEP ' + val('lbCep') : ''].filter(Boolean).join('  ·  ');
+  if (cityLine){ doc.setFont('helvetica','bold'); doc.text(cityLine, x + 5, cy + 1); cy += 6; }
+  var tracking = val('lbTracking');
+  if (tracking && typeof JsBarcode !== 'undefined'){
+    try {
+      var canvas = document.createElement('canvas');
+      JsBarcode(canvas, tracking, {format:'CODE128', displayValue:true, height:52, fontSize:15, margin:4});
+      var bw = Math.min(w - 16, 72), bh = bw * canvas.height / canvas.width;
+      if (y + h - bh - 4 > cy) doc.addImage(canvas.toDataURL('image/png'), 'PNG', x + (w - bw)/2, y + h - bh - 4, bw, bh);
+    } catch(e){
+      doc.setFont('helvetica','bold'); doc.setFontSize(11);
+      doc.text(tracking, x + w/2, y + h - 7, {align:'center'});
+    }
+  }
+}
+function labelPdf(){
+  requireBiz();
+  var size = $('lbSize').value, doc;
+  if (size === '100x150'){ doc = newPdf([100,150]); labelBlock(doc, 3, 3, 94, 144); }
+  else if (size === '100x100'){ doc = newPdf([100,100]); labelBlock(doc, 3, 3, 94, 94); }
+  else {
+    doc = newPdf('a4');
+    var w = 92, h = 132, mx = (210 - w*2 - 8)/2, my = (297 - h*2 - 8)/2;
+    labelBlock(doc, mx, my, w, h);
+    labelBlock(doc, mx + w + 8, my, w, h);
+    labelBlock(doc, mx, my + h + 8, w, h);
+    labelBlock(doc, mx + w + 8, my + h + 8, w, h);
+  }
+  doc.save('etiqueta.pdf');
+}
+
+/* ============ menu / catalog ============ */
+var menuOrder = {}; /* index -> qty */
+function renderMenu(){
+  var list = $('mnList');
+  if (!state.menu.length){
+    list.innerHTML = '<p class="hint">' + esc(t('menuEmpty')) + '</p>';
+  } else {
+    var html = '', lastCat = null;
+    state.menu.forEach(function(item, i){
+      if (item.category && item.category !== lastCat){
+        html += '<h3 style="margin:18px 0 2px">' + esc(item.category) + '</h3>';
+        lastCat = item.category;
+      }
+      html += '<div class="menu-item">' +
+        (item.photo ? '<img src="' + item.photo + '" alt="">' : '<div class="no-photo">' + esc(item.category || '—') + '</div>') +
+        '<div><strong>' + esc(item.name) + '</strong><br><span>' + money(item.price) + '</span> ' +
+        '<button class="btn small danger" data-menu-del="' + i + '">' + esc(t('remove')) + '</button></div>' +
+        '<div class="qty-ctl"><button data-menu-dec="' + i + '" aria-label="-">−</button>' +
+        '<span>' + (menuOrder[i] || 0) + '</span>' +
+        '<button data-menu-inc="' + i + '" aria-label="+">+</button></div></div>';
+    });
+    list.innerHTML = html;
+    list.querySelectorAll('[data-menu-inc]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i = b.dataset.menuInc; menuOrder[i] = (menuOrder[i] || 0) + 1; renderMenu();
+      });
+    });
+    list.querySelectorAll('[data-menu-dec]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i = b.dataset.menuDec; menuOrder[i] = Math.max(0, (menuOrder[i] || 0) - 1); renderMenu();
+      });
+    });
+    list.querySelectorAll('[data-menu-del]').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.menu.splice(Number(b.dataset.menuDel), 1);
+        menuOrder = {}; persist(); renderMenu();
+      });
+    });
+  }
+  updateOrder();
+}
+function orderLines(){
+  var lines = [], total = 0;
+  state.menu.forEach(function(item, i){
+    var q = menuOrder[i] || 0;
+    if (q > 0){ lines.push({item:item, qty:q}); total += q * item.price; }
+  });
+  return { lines: lines, total: round2(total) };
+}
+function orderText(){
+  var o = orderLines();
+  var lines = [t('orderMsgIntro')];
+  o.lines.forEach(function(l){
+    lines.push('• ' + l.qty + '× ' + l.item.name + ' — ' + money(l.qty * l.item.price));
+  });
+  lines.push(t('orderTotal') + ': ' + money(o.total));
+  return lines.join('\n');
+}
+function updateOrder(){
+  var o = orderLines();
+  if (!o.lines.length){
+    $('mnOrder').innerHTML = '<p style="margin:0">' + esc(t('orderEmpty')) + '</p>';
+  } else {
+    var html = '<table>';
+    o.lines.forEach(function(l){
+      html += '<tr><td>' + l.qty + '× ' + esc(l.item.name) + '</td><td>' + money(l.qty * l.item.price) + '</td></tr>';
+    });
+    html += '<tr class="total"><td>' + t('orderTotal') + '</td><td>' + money(o.total) + '</td></tr></table>';
+    $('mnOrder').innerHTML = html;
+  }
+  var phone = state.profile.phone;
+  drawQr($('mnQr'), waLink(phone, o.lines.length ? orderText() : t('tplHelloText')));
+}
+function menuPdf(){
+  requireBiz();
+  var doc = newPdf(), W = doc.internal.pageSize.getWidth();
+  var y = pdfHeader(doc, LANG === 'en' ? 'MENU' : LANG === 'es' ? 'MENÚ' : 'CARDÁPIO', fmtDate(new Date()));
+  var lastCat = null;
+  state.menu.forEach(function(item){
+    if (y > 262){ doc.addPage(); y = 20; }
+    if (item.category && item.category !== lastCat){
+      y += 3; doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(150,96,15);
+      doc.text(item.category, 15, y); y += 4;
+      doc.setDrawColor(224,213,191); doc.line(15, y, W - 15, y); y += 7;
+      lastCat = item.category;
+    }
+    var textX = 15;
+    if (item.photo){
+      try { doc.addImage(item.photo, 'PNG', 15, y - 5, 14, 14, undefined, 'FAST'); textX = 33; } catch(e){}
+    }
+    doc.setFont('helvetica','normal'); doc.setFontSize(11.5); doc.setTextColor(36,26,12);
+    doc.text(item.name, textX, y);
+    doc.setFont('helvetica','bold');
+    doc.text(moneyBRL(item.price), W - 15, y, {align:'right'});
+    y += item.photo ? 17 : 7.5;
+  });
+  if (state.profile.phone){
+    if (y > 225){ doc.addPage(); y = 20; }
+    y += 6;
+    doc.addImage(qrDataUrl(waLink(state.profile.phone, t('tplHelloText'))), 'PNG', W/2 - 22, y, 44, 44);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10);
+    doc.text('WhatsApp: ' + state.profile.phone, W/2, y + 50, {align:'center'});
+  }
+  pdfFooter(doc);
+  doc.save('cardapio.pdf');
+}
+
+/* ============ pricing ============ */
+function updatePricing(){
+  var r = calcPricing(num('pcCost'), num('pcFixed'), num('pcTax'), num('pcCard'), num('pcMkt'), num('pcMargin'));
+  if (!r){
+    $('pcResult').innerHTML = '<p style="margin:0">' + esc(t('pricingError')) + '</p>';
+    return;
+  }
+  $('pcResult').innerHTML =
+    '<div class="hint">' + t('sellPrice') + '</div><div class="big">' + money(r.price) + '</div>' +
+    '<table style="margin-top:8px">' +
+    '<tr><td>' + t('cost') + ' + ' + t('fixedUnit').split(' (')[0].toLowerCase() + '</td><td>' + money(r.base) + '</td></tr>' +
+    '<tr><td>' + t('feesTotal') + '</td><td>' + money(r.fees) + '</td></tr>' +
+    '<tr class="total"><td>' + t('profitUnit') + '</td><td>' + money(r.profit) + '</td></tr></table>';
+}
+function renderFees(){
+  $('feesBody').innerHTML = FEES.map(function(f){
+    return '<tr><td>' + esc(f[0]) + '</td><td class="num">' + esc(f[1]) + '</td></tr>';
+  }).join('');
+}
+
+/* ============ cash & change ============ */
+function updateCash(){
+  var total = num('chTotal'), received = num('chReceived'), change = round2(received - total);
+  if (change < 0){
+    $('chResult').innerHTML = '<div class="big">' + t('changeMissing') + ' ' + money(-change) + '</div>';
+  } else {
+    var parts = changeBreakdown(change).map(function(d){
+      return d.qty + '× ' + money(d.value);
+    }).join('  ·  ');
+    $('chResult').innerHTML = '<div class="hint">' + t('change') + '</div>' +
+      '<div class="big">' + money(change) + '</div>' +
+      (parts ? '<p style="margin:6px 0 0">' + esc(parts) + '</p>' : '');
+  }
+  var expected = round2(num('clOpen') + num('clCash') - num('clSangria'));
+  var dayTotal = round2(num('clCash') + num('clPix') + num('clCard') + num('clOther'));
+  var diff = round2(num('clCounted') - expected);
+  var diffMsg = diff === 0 ? t('diffOk') : diff < 0 ? t('diffShort') : t('diffOver');
+  $('clResult').innerHTML = '<table>' +
+    '<tr><td>' + t('dayTotal') + '</td><td>' + money(dayTotal) + '</td></tr>' +
+    '<tr><td>' + t('expectedCash') + '</td><td>' + money(expected) + '</td></tr>' +
+    '<tr class="total"><td>' + t('difference') + '</td><td>' + money(diff) + '</td></tr></table>' +
+    '<p style="margin:8px 0 0">' + esc(diffMsg) + '</p>';
+}
+
+/* ============ credit book ============ */
+function clientBalance(c){
+  return round2(c.entries.reduce(function(sum, e){ return sum + e.amount; }, 0));
+}
+function renderCredit(){
+  var list = $('crList');
+  if (!state.clients.length){
+    list.innerHTML = '<p class="hint">' + esc(t('noClients')) + '</p>';
+    return;
+  }
+  list.innerHTML = state.clients.map(function(c, i){
+    var bal = clientBalance(c);
+    var entries = c.entries.slice().reverse().map(function(e){
+      return '<tr><td>' + esc(e.date) + '</td><td>' + esc(e.desc) + '</td>' +
+        '<td class="num" style="color:' + (e.amount > 0 ? 'var(--err-ink)' : 'var(--ok)') + '">' +
+        (e.amount > 0 ? '' : '− ') + money(Math.abs(e.amount)) + '</td></tr>';
+    }).join('');
+    return '<div class="panel" style="box-shadow:none;margin-bottom:12px">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">' +
+      '<strong style="font-size:1.05rem">' + esc(c.name) + '</strong>' +
+      '<span class="badge">' + (bal > 0 ? t('balance') + ': ' + money(bal) : t('paidUp')) + '</span>' +
+      '<span class="hint">' + c.entries.length + ' ' + t('entries') + '</span></div>' +
+      (entries ? '<table class="data" style="margin-top:10px">' + entries + '</table>' : '') +
+      '<div class="grid3" style="margin-top:14px">' +
+        '<div><label class="f-label">' + t('entryDesc') + '</label><input type="text" id="crDesc' + i + '"></div>' +
+        '<div><label class="f-label">' + t('entryAmount') + '</label><input type="number" id="crAmt' + i + '" min="0" step="0.01" inputmode="decimal"></div>' +
+        '<div><label class="f-label">&nbsp;</label><select id="crType' + i + '">' +
+          '<option value="debt">' + t('entryDebt') + '</option><option value="pay">' + t('entryPay') + '</option></select></div>' +
+      '</div>' +
+      '<div class="btn-row">' +
+        '<button class="btn small primary" data-cr-add="' + i + '">' + t('addEntry') + '</button>' +
+        (bal > 0 && c.phone ? '<button class="btn small wa" data-cr-remind="' + i + '">' + t('remind') + '</button>' : '') +
+        '<button class="btn small danger" data-cr-del="' + i + '">' + t('deleteClient') + '</button>' +
+      '</div></div>';
+  }).join('');
+  list.querySelectorAll('[data-cr-add]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = Number(b.dataset.crAdd);
+      var amt = Math.abs(parseFloat(String($('crAmt' + i).value).replace(',','.')) || 0);
+      if (!amt) return;
+      var sign = $('crType' + i).value === 'debt' ? 1 : -1;
+      state.clients[i].entries.push({
+        date: fmtDate(new Date()), desc: $('crDesc' + i).value.trim() || '—', amount: sign * amt
+      });
+      persist(); renderCredit();
+    });
+  });
+  list.querySelectorAll('[data-cr-remind]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var c = state.clients[Number(b.dataset.crRemind)];
+      var msg = t('remindMsg').replace('{name}', c.name).replace('{value}', money(clientBalance(c)));
+      window.open(waLink(c.phone, msg), '_blank');
+    });
+  });
+  list.querySelectorAll('[data-cr-del]').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.clients.splice(Number(b.dataset.crDel), 1);
+      persist(); renderCredit();
+    });
+  });
+}
+
+/* ============ WhatsApp templates ============ */
+function updateWhats(){
+  var link = waLink(val('waPhone'), val('waMessage'));
+  $('waLinkOut').textContent = link;
+  $('waOpen').href = link;
+}
+
+/* ============ Pix sign & card ============ */
+function currentPixPayload(){
+  return pixPayload(val('pxKey') || state.profile.pix, val('pxName') || state.profile.name,
+    val('pxCity') || state.profile.city, num('pxAmount') || null);
+}
+function updatePix(){
+  var payload = currentPixPayload();
+  $('pxPayload').value = payload;
+  drawQr($('pxQr'), payload);
+}
+function pixPdf(){
+  requireBiz();
+  var size = $('pxSize').value;
+  var doc = newPdf(size), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+  var p = state.profile;
+  doc.setFillColor(122,74,8); doc.rect(0, 0, W, 6, 'F');
+  if (p.logo){ try { doc.addImage(p.logo, 'PNG', W/2 - 14, 14, 28, 28, undefined, 'FAST'); } catch(e){} }
+  var y = p.logo ? 52 : 30;
+  doc.setTextColor(36,26,12); doc.setFont('helvetica','bold'); doc.setFontSize(size === 'a4' ? 26 : 20);
+  doc.text(val('pxName') || p.name || 'Pix', W/2, y, {align:'center'}); y += 12;
+  doc.setFontSize(size === 'a4' ? 17 : 14); doc.setTextColor(150,96,15);
+  doc.text(t('scanToPay'), W/2, y, {align:'center'}); y += 10;
+  var qrSize = size === 'a4' ? 110 : 78;
+  doc.addImage(qrDataUrl(currentPixPayload(), 720), 'PNG', W/2 - qrSize/2, y, qrSize, qrSize);
+  y += qrSize + 14;
+  if (num('pxAmount')){
+    doc.setFont('helvetica','bold'); doc.setFontSize(size === 'a4' ? 24 : 18); doc.setTextColor(36,26,12);
+    doc.text(moneyBRL(num('pxAmount')), W/2, y, {align:'center'}); y += 12;
+  }
+  doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.setTextColor(90,74,48);
+  doc.text(t('pixKey') + ': ' + (val('pxKey') || p.pix), W/2, y, {align:'center'});
+  pdfFooter(doc);
+  doc.save('placa-pix.pdf');
+}
+function vCard(){
+  var lines = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + (val('cdName') || state.profile.name)];
+  if (state.profile.name) lines.push('ORG:' + state.profile.name);
+  if (val('cdRole')) lines.push('TITLE:' + val('cdRole'));
+  if (val('cdPhone')) lines.push('TEL;TYPE=CELL:+' + waNumber(val('cdPhone')));
+  if (val('cdEmail')) lines.push('EMAIL:' + val('cdEmail'));
+  if (val('cdSite')) lines.push('URL:' + val('cdSite'));
+  lines.push('END:VCARD');
+  return lines.join('\n');
+}
+function updateCard(){ drawQr($('cdQr'), vCard()); }
+function cardPdf(){
+  var doc = newPdf([90, 50], 'landscape');
+  doc.setFillColor(122,74,8); doc.rect(0, 0, 90, 3, 'F');
+  var p = state.profile, x = 6;
+  if (p.logo){ try { doc.addImage(p.logo, 'PNG', 6, 8, 14, 14, undefined, 'FAST'); x = 23; } catch(e){} }
+  doc.setTextColor(36,26,12); doc.setFont('helvetica','bold'); doc.setFontSize(13);
+  doc.text(val('cdName') || p.name || '', x, 14);
+  doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(90,74,48);
+  var lines = [val('cdRole'), p.name !== val('cdName') ? p.name : '', val('cdPhone'), val('cdEmail'), val('cdSite')].filter(Boolean);
+  lines.forEach(function(line, i){ doc.text(line, x, 19.5 + i * 4.6); });
+  doc.addImage(qrDataUrl(vCard(), 480), 'PNG', 66, 14, 20, 20);
+  doc.save('cartao-de-visita.pdf');
+}
+
+/* ============ calculators ============ */
+function updateCalc(){
+  var fixed = num('beFixed'), price = num('bePrice'), varCost = num('beVar');
+  if (price > varCost && price > 0){
+    var units = Math.ceil(fixed / (price - varCost));
+    $('beResult').innerHTML = '<table>' +
+      '<tr><td>' + t('beResult') + '</td><td>' + units + '</td></tr>' +
+      '<tr class="total"><td>' + t('beRevenue') + '</td><td>' + money(units * price) + '</td></tr></table>';
+  } else {
+    $('beResult').innerHTML = '<p style="margin:0">' + esc(t('beError')) + '</p>';
+  }
+  var cost = num('mmCost'), markup = num('mmMarkup'), margin = num('mmMargin');
+  var priceFromMarkup = cost * (1 + markup/100);
+  var marginFromMarkup = priceFromMarkup > 0 ? (priceFromMarkup - cost) / priceFromMarkup * 100 : 0;
+  var priceFromMargin = margin < 100 ? cost / (1 - margin/100) : 0;
+  var markupFromMargin = cost > 0 && priceFromMargin > 0 ? (priceFromMargin - cost) / cost * 100 : 0;
+  $('mmResult').innerHTML = '<table>' +
+    '<tr><td>Markup ' + markup + '% → ' + t('mmPrice') + '</td><td>' + money(priceFromMarkup) +
+      ' (' + t('mmMargin').replace(' (%)','') + ' ' + marginFromMarkup.toFixed(1) + '%)</td></tr>' +
+    '<tr class="total"><td>' + t('mmMargin').replace(' (%)','') + ' ' + margin + '% → ' + t('mmPrice') + '</td><td>' +
+      money(priceFromMargin) + ' (markup ' + markupFromMargin.toFixed(1) + '%)</td></tr></table>';
+  var mdPrice = num('mdPrice'), mdCost = num('mdCost'), minMargin = num('mdMinMargin');
+  var floor = minMargin < 100 ? mdCost / (1 - minMargin/100) : mdPrice;
+  var maxDisc = mdPrice > 0 ? Math.max(0, (mdPrice - floor) / mdPrice * 100) : 0;
+  $('mdResult').innerHTML = '<table>' +
+    '<tr><td>' + t('mdFloor') + '</td><td>' + money(floor) + '</td></tr>' +
+    '<tr class="total"><td>' + t('mdResult') + '</td><td>' + maxDisc.toFixed(1) + '%</td></tr></table>';
+}
+
+/* ============ refresh all dynamic bits ============ */
+function refreshAll(){
+  applyI18n();
+  updateQuote(); updateReceipt(); renderMenu(); updatePricing();
+  renderFees(); updateCash(); renderCredit(); updateWhats();
+  updatePix(); updateCard(); updateCalc();
+}
+
+/* ============ init ============ */
+function detectLang(){
+  var params = new URLSearchParams(location.search);
+  var fromUrl = params.get('lang');
+  if (['pt','en','es'].indexOf(fromUrl) >= 0) return fromUrl;
+  if (state.lang && ['pt','en','es'].indexOf(state.lang) >= 0) return state.lang;
+  var nav = (navigator.language || 'pt').slice(0,2).toLowerCase();
+  return ['pt','en','es'].indexOf(nav) >= 0 ? nav : 'en';
+}
+function init(){
+  LANG = detectLang();
+  buildTabs();
+
+  /* defaults */
+  $('qValidity').value = 7;
+  $('qNumber').value = String(new Date().getFullYear()) + '001';
+  $('rDate').value = new Date().toISOString().slice(0,10);
+  addQuoteRow('', 1, '');
+  addQuoteRow('', 1, '');
+  $('pcTax').value = 6; $('pcCard').value = 3.5; $('pcMargin').value = 30;
+  $('waMessage').value = t('tplChargeText');
+
+  fillProfile();
+  refreshAll();
+
+  /* language switch */
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.addEventListener('click', function(){
+      LANG = b.dataset.lang; state.lang = LANG; persist();
+      $('waMessage').value = t($('waTemplate').value);
+      refreshAll();
+    });
+  });
+
+  /* profile */
+  $('pfSave').addEventListener('click', function(){ saveProfile(true); });
+  ['pfName','pfDoc','pfPhone','pfEmail','pfAddress','pfCity','pfPix'].forEach(function(id){
+    $(id).addEventListener('change', function(){ saveProfile(false); });
+  });
+  $('pfLogo').addEventListener('change', function(){
+    readImageFile(this.files[0], function(dataUrl){
+      state.profile.logo = dataUrl; persist();
+      var img = $('pfLogoPreview'); img.src = dataUrl; img.style.display = 'block';
+      toast(t('saved'));
+    });
+  });
+  $('backupExport').addEventListener('click', function(){
+    saveProfile(false);
+    downloadBlob(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}),
+      'bambunegocio-backup.json');
+    toast(t('backupDone'));
+  });
+  $('backupImport').addEventListener('change', function(){
+    var file = this.files[0]; if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(reader.result);
+        if (!data || typeof data !== 'object' || !data.profile) throw new Error('bad');
+        state = Object.assign(state, data);
+        persist(); fillProfile(); refreshAll();
+        toast(t('backupImported'));
+      } catch(e){ toast(t('backupError')); }
+    };
+    reader.readAsText(file);
+  });
+
+  /* quote */
+  $('qAdd').addEventListener('click', function(){ addQuoteRow('', 1, ''); updateQuote(); });
+  ['qDiscount','qFreight'].forEach(function(id){ $(id).addEventListener('input', updateQuote); });
+  $('qDiscountType').addEventListener('change', updateQuote);
+  $('qPdf').addEventListener('click', quotePdf);
+  $('qCopy').addEventListener('click', function(){ copyText(quoteText()); });
+  $('qWhats').addEventListener('click', function(){
+    if (waNumber(val('qPhone')).length < 12){ toast(t('needPhone')); return; }
+    window.open(waLink(val('qPhone'), quoteText()), '_blank');
+  });
+
+  /* receipt */
+  ['rAmount'].forEach(function(id){ $(id).addEventListener('input', updateReceipt); });
+  $('rPdf').addEventListener('click', receiptPdf);
+
+  /* service */
+  document.querySelectorAll('#svcSeg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      svcMode = b.dataset.svc;
+      document.querySelectorAll('#svcSeg button').forEach(function(x){
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      $('svcOs').hidden = svcMode !== 'os';
+      $('svcProp').hidden = svcMode !== 'prop';
+    });
+  });
+  $('svcPdf').addEventListener('click', servicePdf);
+
+  /* label */
+  $('lbPdf').addEventListener('click', labelPdf);
+
+  /* menu */
+  $('mnAdd').addEventListener('click', function(){
+    var name = val('mnName'); if (!name) return;
+    var item = { name: name, category: val('mnCategory'), price: num('mnPrice'), photo: '' };
+    var file = $('mnPhoto').files[0];
+    function finish(){
+      state.menu.push(item);
+      state.menu.sort(function(a, b){ return (a.category || '').localeCompare(b.category || ''); });
+      persist(); renderMenu();
+      $('mnName').value = ''; $('mnPrice').value = ''; $('mnPhoto').value = '';
+    }
+    if (file) readImageFile(file, function(dataUrl){ item.photo = dataUrl; finish(); });
+    else finish();
+  });
+  $('mnPdf').addEventListener('click', menuPdf);
+  $('mnSend').addEventListener('click', function(){
+    if (waNumber(state.profile.phone).length < 12){ toast(t('needPhone')); $('profilePanel').open = true; return; }
+    window.open(waLink(state.profile.phone, orderText()), '_blank');
+  });
+  $('mnCopy').addEventListener('click', function(){ copyText(orderText()); });
+
+  /* pricing */
+  ['pcCost','pcFixed','pcTax','pcCard','pcMkt','pcMargin'].forEach(function(id){
+    $(id).addEventListener('input', updatePricing);
+  });
+
+  /* cash */
+  ['chTotal','chReceived','clOpen','clCash','clPix','clCard','clOther','clSangria','clCounted'].forEach(function(id){
+    $(id).addEventListener('input', updateCash);
+  });
+
+  /* credit */
+  $('crAdd').addEventListener('click', function(){
+    var name = val('crName'); if (!name) return;
+    state.clients.push({ name: name, phone: val('crPhone'), entries: [] });
+    persist(); renderCredit();
+    $('crName').value = ''; $('crPhone').value = '';
+  });
+
+  /* whats */
+  $('waTemplate').addEventListener('change', function(){
+    $('waMessage').value = t(this.value); updateWhats();
+  });
+  ['waPhone','waMessage'].forEach(function(id){ $(id).addEventListener('input', updateWhats); });
+  $('waCopy').addEventListener('click', function(){ copyText($('waLinkOut').textContent); });
+
+  /* pix & card */
+  ['pxKey','pxName','pxCity','pxAmount'].forEach(function(id){
+    $(id).addEventListener('input', updatePix);
+  });
+  $('pxCopy').addEventListener('click', function(){ copyText($('pxPayload').value); });
+  $('pxPdf').addEventListener('click', pixPdf);
+  ['cdName','cdRole','cdPhone','cdEmail','cdSite'].forEach(function(id){
+    $(id).addEventListener('input', updateCard);
+  });
+  $('cdPdf').addEventListener('click', cardPdf);
+
+  /* calculators */
+  ['beFixed','bePrice','beVar','mmCost','mmMarkup','mmMargin','mdPrice','mdCost','mdMinMargin'].forEach(function(id){
+    $(id).addEventListener('input', updateCalc);
+  });
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
