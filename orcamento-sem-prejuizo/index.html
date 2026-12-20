@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orçamento sem Prejuízo: precifique seu serviço sem trabalhar de graça</title>
+  <meta name="description" content="Guia, planilha, mensagens, proposta editável e controle de recebíveis para prestadores calcularem hora, material, deslocamento, impostos, taxas e margem antes de enviar o orçamento.">
+  <meta name="keywords" content="planilha de orçamento para prestadores, precificação de serviços, quanto cobrar, calcular mão de obra e material, orçamento sem prejuízo">
+  <link rel="canonical" href="https://portalbambu.com.br/negocio/orcamento-sem-prejuizo/">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="Orçamento sem Prejuízo">
+  <meta property="og:description" content="Descubra quanto cobrar antes de mandar o preço no WhatsApp.">
+  <meta property="og:url" content="https://portalbambu.com.br/negocio/orcamento-sem-prejuizo/">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Product","name":"Orçamento sem Prejuízo","description":"Guia em PDF de 12 páginas, planilha com dashboard e cenários de desconto, modelos de mensagem, proposta editável, contrato, ordem de serviço, recibo e controle de orçamentos integrados para prestadores de serviço.","offers":{"@type":"Offer","priceCurrency":"BRL","price":"67.99","availability":"https://schema.org/PreOrder","url":"https://portalbambu.com.br/negocio/orcamento-sem-prejuizo/"}}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
+  <style>
+    :root{
+      --ink:#10231a;
+      --ink-2:#29443a;
+      --muted:#5d7168;
+      --paper:#f7f5ee;
+      --paper-2:#fffdf7;
+      --line:rgba(16,35,26,.12);
+      --forest:#0d2f22;
+      --forest-2:#123524;
+      --green:#168653;
+      --green-2:#22c55e;
+      --mint:#dff6e8;
+      --yellow:#facc15;
+      --yellow-2:#fde68a;
+      --orange:#fb923c;
+      --red:#dc2626;
+      --shadow:0 24px 70px rgba(13,47,34,.16);
+      --shadow-sm:0 12px 34px rgba(13,47,34,.11);
+      --radius:28px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%,rgba(250,204,21,.18),transparent 28rem),
+        radial-gradient(circle at 92% 18%,rgba(34,197,94,.14),transparent 30rem),
+        var(--paper);
+      font-family:Inter,ui-sans-system,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.34;
+      background-image:linear-gradient(rgba(16,35,26,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,35,26,.035) 1px,transparent 1px);
+      background-size:44px 44px;
+      mask-image:linear-gradient(to bottom,black,transparent 72%);
+      z-index:-1;
+    }
+    a{color:inherit}
+    button,input{font:inherit}
+    :focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:8px}
+    .skip-link{
+      position:fixed;left:16px;top:-80px;z-index:100;
+      background:var(--yellow);color:var(--forest);font-weight:900;
+      padding:12px 16px;border-radius:999px;text-decoration:none;
+      transition:top .2s ease;
+    }
+    .skip-link:focus{top:16px}
+    .progress{
+      position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+      background:linear-gradient(90deg,var(--yellow),var(--green-2));
+    }
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(18px) saturate(1.25);
+      background:rgba(247,245,238,.82);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:950;letter-spacing:-.03em}
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      color:var(--forest);background:linear-gradient(145deg,var(--yellow),#fef08a);
+      box-shadow:inset 0 -8px 16px rgba(146,64,14,.14),0 10px 24px rgba(250,204,21,.28);
+      font-size:1.25rem;
+    }
+    .brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .nav{display:flex;align-items:center;gap:26px;color:var(--ink-2);font-size:.95rem;font-weight:750}
+    .nav a{text-decoration:none}
+    .nav a:hover{color:var(--green)}
+    .btn{
+      position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border:0;border-radius:999px;padding:16px 26px;
+      background:linear-gradient(135deg,var(--green-2),var(--green));
+      color:white;text-decoration:none;font-weight:950;letter-spacing:-.01em;
+      box-shadow:0 16px 34px rgba(22,134,83,.28),inset 0 1px 0 rgba(255,255,255,.35);
+      transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+      overflow:hidden;isolation:isolate;cursor:pointer;
+    }
+    .btn::after{
+      content:"";position:absolute;inset:-40% auto -40% -30%;width:34%;
+      background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+      transform:skewX(-18deg) translateX(-180%);transition:transform .65s ease;z-index:-1;
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(22,134,83,.34);filter:saturate(1.08)}
+    .btn:hover::after{transform:skewX(-18deg) translateX(520%)}
+    .btn:active{transform:translateY(-1px) scale(.99)}
+    .btn-small{padding:12px 20px;font-size:.94rem}
+    .btn-ghost{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.24);box-shadow:none}
+    .btn-dark{background:var(--forest);box-shadow:0 16px 34px rgba(13,47,34,.24)}
+
+    .hero{
+      position:relative;
+      color:white;
+      background:
+        radial-gradient(circle at 82% 18%,rgba(250,204,21,.28),transparent 24rem),
+        radial-gradient(circle at 12% 88%,rgba(34,197,94,.34),transparent 28rem),
+        linear-gradient(145deg,#082419 0%,var(--forest) 48%,#174c35 100%);
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;opacity:.24;
+      background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+      background-size:54px 54px;
+      mask-image:radial-gradient(circle at 70% 35%,black,transparent 68%);
+    }
+    .hero::after{
+      content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+      right:-190px;bottom:-330px;border:90px solid rgba(250,204,21,.09);
+    }
+    .hero-grid{
+      position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;
+      gap:48px;align-items:center;padding:64px 0 76px;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      padding:9px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;
+      background:rgba(255,255,255,.08);color:#fef9c3;
+      font-size:.82rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;
+    }
+    .pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:pulse 2s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+    h1,h2,h3{letter-spacing:-.045em;line-height:1.02;margin:0}
+    h1{font-size:clamp(3rem,6vw,5.35rem);margin-top:22px;max-width:760px}
+    h1 .highlight{
+      color:transparent;
+      background:linear-gradient(92deg,#fef08a,var(--yellow) 45%,#86efac);
+      -webkit-background-clip:text;background-clip:text;
+    }
+    .hero-copy{font-size:clamp(1.08rem,2vw,1.32rem);color:#dcefe4;max-width:650px;margin:26px 0 0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+    .hero-note{color:#bcd8c8;font-size:.94rem;margin-top:16px}
+    .proof-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+    .proof-pill{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border-radius:999px;
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);
+      color:#e7f6ed;font-size:.9rem;font-weight:800;
+    }
+    .proof-pill span{color:var(--yellow)}
+
+    .demo-shell{position:relative;perspective:1200px}
+    .demo-glow{position:absolute;inset:12% 4% -4%;background:rgba(250,204,21,.28);filter:blur(58px);border-radius:50%}
+    .dashboard{
+      position:relative;background:rgba(255,253,247,.97);color:var(--ink);
+      border:1px solid rgba(255,255,255,.65);border-radius:32px;padding:22px;
+      box-shadow:0 38px 90px rgba(0,0,0,.34);
+      transform:rotateY(-4deg) rotateX(2deg);
+      transition:transform .45s cubic-bezier(.2,.8,.2,1);
+    }
+    .dashboard:hover{transform:rotateY(-1deg) rotateX(0) translateY(-4px)}
+    .dash-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .window-dots{display:flex;gap:7px}
+    .window-dots i{width:11px;height:11px;border-radius:50%;background:#fca5a5}
+    .window-dots i:nth-child(2){background:#fde68a}.window-dots i:nth-child(3){background:#86efac}
+    .live-badge{padding:7px 11px;border-radius:999px;background:var(--mint);color:#166534;font-size:.76rem;font-weight:950;letter-spacing:.06em;text-transform:uppercase}
+    .dash-title{font-size:1.05rem;font-weight:950;letter-spacing:-.02em}
+    .dash-sub{color:var(--muted);font-size:.88rem;margin-top:2px}
+    .sheet{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white}
+    .sheet-head,.sheet-row{display:grid;grid-template-columns:1.35fr .75fr .9fr;gap:12px;align-items:center;padding:13px 16px}
+    .sheet-head{background:var(--forest);color:white;font-size:.76rem;font-weight:950;letter-spacing:.07em;text-transform:uppercase}
+    .sheet-row{border-top:1px solid #edf0eb;font-size:.94rem;transition:background .35s ease,transform .35s ease}
+    .sheet-row strong{text-align:right;font-variant-numeric:tabular-nums}
+    .sheet-row .tag{justify-self:end;padding:5px 9px;border-radius:999px;background:#f3f4f6;color:var(--muted);font-size:.76rem;font-weight:850}
+    .sheet-row.is-active{background:#fff7cc;transform:translateX(4px)}
+    .sheet-row.is-active .tag{background:var(--yellow);color:var(--forest)}
+    .result-card{
+      margin-top:16px;border-radius:22px;padding:20px;color:white;
+      background:linear-gradient(135deg,var(--green),#0f5132);
+      display:flex;align-items:end;justify-content:space-between;gap:18px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .result-card small{display:block;color:#bbf7d0;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+    .result-price{font-size:clamp(2rem,5vw,3rem);font-weight:1000;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+    .margin-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:10px 12px;border-radius:16px;text-align:right;font-weight:900}
+    .margin-chip span{display:block;color:#bbf7d0;font-size:.78rem}
+    .whatsapp{
+      margin-top:16px;background:#e7ffdb;border:1px solid #b7e4c7;border-radius:20px 20px 20px 6px;
+      padding:15px 17px;color:#173b2a;box-shadow:var(--shadow-sm);
+      opacity:.35;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;
+    }
+    .whatsapp.is-visible{opacity:1;transform:none}
+    .whatsapp strong{display:block;margin-bottom:3px}
+    .demo-steps{display:flex;gap:8px;margin-top:16px}
+    .demo-steps i{height:5px;flex:1;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
+    .demo-steps i::after{content:"";position:absolute;inset:0;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+    .demo-steps i.is-done::after{transform:scaleX(1)}
+    .float-card{
+      position:absolute;z-index:2;background:white;color:var(--ink);border-radius:18px;
+      padding:13px 16px;box-shadow:var(--shadow);font-weight:950;
+      animation:float 5s ease-in-out infinite;
+    }
+    .float-card small{display:block;color:var(--muted);font-weight:800}
+    .float-a{left:28px;top:-48px}
+    .float-b{right:20px;bottom:-38px;animation-delay:-2.4s}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+
+    .marquee{
+      overflow:hidden;background:var(--yellow);color:var(--forest);
+      border-block:1px solid rgba(13,47,34,.12);padding:15px 0;
+      font-weight:1000;letter-spacing:.04em;text-transform:uppercase;font-size:.88rem;
+    }
+    .marquee-track{display:flex;width:max-content;gap:42px;animation:marquee 28s linear infinite}
+    .marquee span{display:flex;align-items:center;gap:42px;white-space:nowrap}
+    .marquee b{font-size:1.1rem}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+
+    section{padding:96px 0}
+    .section-head{max-width:780px;margin-bottom:42px}
+    .section-head.center{margin-inline:auto;text-align:center}
+    .kicker{color:var(--green);font-weight:1000;letter-spacing:.09em;text-transform:uppercase;font-size:.82rem;margin-bottom:14px}
+    h2{font-size:clamp(2.25rem,5vw,4.35rem)}
+    .lead{color:var(--muted);font-size:1.13rem;margin:20px 0 0}
+    .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:rgba(255,253,247,.88);border:1px solid var(--line);border-radius:var(--radius);
+      padding:30px;box-shadow:var(--shadow-sm);
+      transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(22,134,83,.28)}
+    .icon{
+      width:54px;height:54px;border-radius:18px;display:grid;place-items:center;
+      background:var(--mint);color:var(--forest);font-size:1.45rem;font-weight:1000;margin-bottom:22px;
+    }
+    .card h3{font-size:1.45rem;margin-bottom:12px}
+    .card p{color:var(--muted);margin:0}
+    .pain-number{font-size:2.5rem;font-weight:1000;letter-spacing:-.05em;color:var(--red);line-height:1;margin-bottom:12px}
+
+    .calculator-section{background:linear-gradient(180deg,transparent,rgba(223,246,232,.72),transparent)}
+    .calc-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:24px;align-items:stretch}
+    .calc-panel{
+      background:var(--forest);color:white;border-radius:34px;padding:34px;
+      box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .calc-panel::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-150px;top:-170px;background:rgba(250,204,21,.16)}
+    .calc-panel h3{font-size:2rem;position:relative;z-index:1}
+    .calc-panel>p{color:#cbe7d7;position:relative;z-index:1}
+    .control{position:relative;z-index:1;margin-top:26px}
+    .control label{display:flex;justify-content:space-between;gap:16px;font-weight:900;margin-bottom:10px}
+    .control output{color:var(--yellow);font-variant-numeric:tabular-nums}
+    input[type="range"]{width:100%;max-width:100%;accent-color:var(--yellow);height:28px;cursor:pointer}
+    .range-labels{display:flex;justify-content:space-between;color:#9fc6b1;font-size:.8rem}
+    .preset-row{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+    .preset{
+      border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:white;
+      border-radius:999px;padding:10px 14px;font-weight:850;cursor:pointer;
+      transition:background .2s ease,transform .2s ease;
+    }
+    .preset:hover,.preset[aria-pressed="true"]{background:var(--yellow);color:var(--forest);transform:translateY(-2px)}
+    .calc-output{background:white;border:1px solid var(--line);border-radius:34px;padding:34px;box-shadow:var(--shadow)}
+    .output-top{display:flex;justify-content:space-between;gap:20px;align-items:start}
+    .output-label{color:var(--muted);font-weight:900;letter-spacing:.07em;text-transform:uppercase;font-size:.8rem}
+    .output-price{font-size:clamp(2.7rem,6vw,4.6rem);font-weight:1000;letter-spacing:-.06em;line-height:1;color:var(--forest);font-variant-numeric:tabular-nums}
+    .status{padding:9px 12px;border-radius:999px;background:var(--mint);color:#166534;font-weight:950;font-size:.85rem;white-space:nowrap}
+    .status.warn{background:#fef3c7;color:#92400e}.status.bad{background:#fee2e2;color:#991b1b}
+    .breakdown{margin-top:28px;display:grid;gap:14px}
+    .break-row{display:grid;grid-template-columns:130px 1fr 110px;gap:14px;align-items:center;font-size:.94rem}
+    .break-row strong{text-align:right;font-variant-numeric:tabular-nums}
+    .bar{height:12px;background:#edf0eb;border-radius:999px;overflow:hidden}
+    .bar i{display:block;height:100%;width:0;border-radius:inherit;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+    .bar-cost i{background:var(--forest)}.bar-tax i{background:var(--orange)}.bar-profit i{background:var(--green-2)}
+    .formula{
+      overflow-wrap:anywhere;
+      margin-top:26px;padding:18px;border-radius:18px;background:var(--paper);
+      color:var(--ink-2);font-weight:800;text-align:center;
+    }
+    .calc-note{color:var(--muted);font-size:.9rem;margin:16px 0 0}
+
+    .compare{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+    .compare-card{border-radius:32px;padding:34px;border:1px solid var(--line);background:white;box-shadow:var(--shadow-sm)}
+    .compare-card.bad{background:#fff7f7}
+    .compare-card.good{background:linear-gradient(150deg,#ecfdf5,white);border-color:#a7f3d0}
+    .compare-card .label{font-weight:1000;letter-spacing:.07em;text-transform:uppercase;font-size:.82rem}
+    .bad .label{color:var(--red)}.good .label{color:var(--green)}
+    .compare-price{font-size:clamp(2.4rem,5vw,4rem);font-weight:1000;letter-spacing:-.055em;line-height:1;margin:18px 0}
+    .compare-card ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;color:var(--ink-2)}
+    .compare-card li{display:flex;gap:10px}
+    .versus{align-self:center;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--forest);font-weight:1000;box-shadow:var(--shadow-sm)}
+    .mini-bar{height:14px;background:#edf0eb;border-radius:999px;overflow:hidden;margin-top:26px}
+    .mini-bar i{display:block;height:100%;width:0;border-radius:inherit;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+    .bad .mini-bar i{background:var(--red)}.good .mini-bar i{background:var(--green-2)}
+    .in-view .mini-bar i{width:var(--w)}
+
+    .inside-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .inside-card{overflow:hidden;padding:0}
+    .inside-visual{height:190px;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--forest),#1b6b47);color:white;padding:24px}
+    .inside-visual::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:-110px;background:rgba(250,204,21,.22)}
+    .inside-visual .doc{
+      position:relative;z-index:1;width:118px;height:148px;background:white;color:var(--forest);
+      border-radius:10px 18px 18px 10px;padding:16px;box-shadow:0 20px 40px rgba(0,0,0,.24);
+      transform:rotate(-4deg);transition:transform .35s ease;
+    }
+    .inside-card:hover .doc{transform:rotate(0) translateY(-5px)}
+    .doc b{display:block;font-size:.82rem;line-height:1.15}
+    .doc i{display:block;height:7px;border-radius:99px;background:#dbe7df;margin-top:12px}
+    .doc i:nth-child(3){width:78%}.doc i:nth-child(4){width:58%;background:var(--yellow)}
+    .mini-sheet{position:relative;z-index:1;background:white;color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.22)}
+    .mini-sheet div{display:grid;grid-template-columns:1fr .7fr;padding:11px 14px;border-top:1px solid #edf0eb;font-size:.86rem}
+    .mini-sheet div:first-child{background:var(--yellow);font-weight:950;border:0}
+    .chat-bubble{position:relative;z-index:1;background:#e7ffdb;color:#173b2a;border-radius:18px 18px 18px 5px;padding:17px;box-shadow:0 20px 40px rgba(0,0,0,.22);font-weight:800}
+    .inside-body{padding:28px}
+    .inside-body ul{padding-left:1.15em;color:var(--muted);margin:16px 0 0}
+    .inside-body li{margin:.45em 0}
+
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+    .step{position:relative;padding:30px 24px;border-top:1px solid var(--line)}
+    .step::before{
+      counter-increment:step;content:"0" counter(step);
+      display:block;font-size:3rem;font-weight:1000;letter-spacing:-.06em;color:transparent;
+      -webkit-text-stroke:1.5px var(--green);margin-bottom:18px;
+    }
+    .step h3{font-size:1.3rem;margin-bottom:10px}.step p{color:var(--muted);margin:0}
+
+    .offer{
+      position:relative;overflow:hidden;border-radius:40px;color:white;
+      background:radial-gradient(circle at 88% 8%,rgba(250,204,21,.3),transparent 24rem),linear-gradient(145deg,var(--forest),#17573b);
+      padding:clamp(34px,6vw,68px);box-shadow:var(--shadow);
+      display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    }
+    .offer::before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:48px 48px}
+    .offer>*{position:relative;z-index:1}
+    .offer h2{color:white}
+    .offer .lead{color:#cbe7d7}
+    .check-list{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px;font-weight:800}
+    .check-list li{display:flex;gap:12px;align-items:start}
+    .check{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--forest);font-weight:1000}
+    .price-card{background:var(--paper-2);color:var(--ink);border-radius:30px;padding:32px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+    .price-card .from{color:var(--muted);font-weight:850}
+    .price{display:flex;align-items:end;gap:10px;margin:8px 0 4px}
+    .price strong{font-size:clamp(3.4rem,7vw,5.2rem);line-height:.95;letter-spacing:-.07em;color:var(--forest)}
+    .price span{font-weight:900;color:var(--muted);padding-bottom:10px}
+    .price-card .btn{width:100%;margin-top:24px;padding:18px 24px;font-size:1.05rem}
+    .secure-note{text-align:center;color:var(--muted);font-size:.9rem;margin:16px 0 0}
+    .guarantee{display:flex;gap:14px;align-items:center;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+    .seal{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--forest);font-weight:1000;border:2px dashed var(--green)}
+    .guarantee p{margin:0;color:var(--muted);font-size:.94rem}
+
+    .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+    details{background:white;border:1px solid var(--line);border-radius:20px;padding:0 22px;margin-bottom:12px;box-shadow:0 8px 24px rgba(13,47,34,.05)}
+    summary{cursor:pointer;font-weight:950;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--green);font-size:1.4rem;line-height:1;transition:transform .25s ease}
+    details[open] summary::after{transform:rotate(45deg)}
+    details p{color:var(--muted);margin:0;padding:0 0 22px}
+    .final-cta{text-align:center;padding-top:20px}
+    .final-cta .btn{margin-top:30px}
+    footer{padding:46px 0 110px;color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .mobile-cta{
+      display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;
+      background:rgba(13,47,34,.92);backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:10px;
+      box-shadow:0 24px 60px rgba(0,0,0,.3);align-items:center;gap:12px;
+      opacity:0;pointer-events:none;transform:translateY(130%);
+      transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .mobile-cta.is-visible{opacity:1;pointer-events:auto;transform:none}
+    .mobile-cta .mobile-price{color:white;font-weight:1000;padding-left:8px;line-height:1.05}
+    .mobile-cta .mobile-price small{display:block;color:#bbf7d0;font-weight:800}
+    .mobile-cta .btn{flex:1;padding:15px 18px}
+
+    .hero-grid>*,.calc-grid>*,.compare>*,.inside-grid>*,.pain-grid>*{min-width:0}
+    .reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+    .reveal.in-view{opacity:1;transform:none}
+    .reveal-delay-1{transition-delay:.08s}.reveal-delay-2{transition-delay:.16s}.reveal-delay-3{transition-delay:.24s}
+
+    @media (max-width:980px){
+      .nav a:not(.btn){display:none}
+      .hero-grid{grid-template-columns:1fr;padding:64px 0 78px}
+      .demo-shell{max-width:680px}
+      .pain-grid,.inside-grid{grid-template-columns:1fr 1fr}
+      .calc-grid,.offer,.faq{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .float-a{left:-8px}.float-b{right:-8px}
+    }
+    @media (max-width:680px){
+      .wrap{width:calc(100% - 32px)}
+      .topbar-inner{min-height:64px}
+      .brand small{display:none}
+      .nav .btn{display:none}
+      .hero-grid{gap:42px;padding:42px 0 70px}
+      h1{font-size:clamp(2.65rem,13.5vw,4rem)}
+      .hero-actions .btn{width:100%}
+      .dashboard{padding:16px;border-radius:26px;transform:none}
+      .sheet-head,.sheet-row{grid-template-columns:1.25fr .8fr;padding:12px}
+      .sheet-head span:nth-child(2),.sheet-row .tag{display:none}
+      .result-card{align-items:start;flex-direction:column}
+      .margin-chip{text-align:left}
+      .float-card{display:none}
+      section{padding:72px 0}
+      .pain-grid,.inside-grid,.steps{grid-template-columns:1fr}
+      .compare{grid-template-columns:1fr}
+      .versus{margin:-8px auto}
+      .break-row{grid-template-columns:96px 1fr 92px;gap:10px;font-size:.88rem}
+      .calc-panel,.calc-output{padding:26px;border-radius:28px}
+      .output-top{flex-direction:column}
+      .status{align-self:flex-start}
+      .offer{border-radius:30px;padding:32px 22px}
+      .price-card{padding:26px}
+      .mobile-cta{display:flex}
+      footer{padding-bottom:132px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+      .dashboard,.dashboard:hover{transform:none}
+      .marquee-track{animation:none}
+    }
+
+    /* ===== V3 DESIGN QA ===== */
+    :root{--muted:#52685d;--radius:24px}
+    .wrap{width:min(var(--max),calc(100% - 48px))}
+    .hero-grid{grid-template-columns:.94fr 1.06fr;gap:56px;padding:56px 0 92px}
+    h1{font-size:clamp(3rem,5.2vw,4.75rem);line-height:.98;max-width:650px}
+    .hero-copy{font-size:1.16rem;max-width:600px}
+    .hero-actions{align-items:center;gap:18px}
+    .hero-actions .btn-ghost{background:transparent;border:0;box-shadow:none;padding:14px 4px;text-decoration:underline;text-underline-offset:5px}
+    .hero-actions .btn-ghost:hover{transform:none;filter:none}
+    .proof-row{gap:8px}.proof-pill{padding:8px 11px;font-size:.86rem}
+    .demo-shell{margin-top:62px}
+    .dashboard{transform:none;padding:24px;border-radius:28px}
+    .dashboard:hover{transform:translateY(-3px)}
+    .dash-top{align-items:flex-start}
+    .float-card{animation:none;padding:11px 14px;border:1px solid var(--line)}
+    .float-a{left:24px;top:-58px}.float-b{right:24px;bottom:-52px}
+    .sheet-head,.sheet-row{grid-template-columns:1.45fr .62fr .9fr}
+    .sheet-row.is-active{background:#fff8d6;transform:none}
+    .demo-steps{display:none}
+    section{padding:76px 0}
+    .section-head{margin-bottom:34px}
+    h2{font-size:clamp(2.2rem,4.2vw,3.7rem);line-height:1.04}
+    .card{padding:26px}
+    .calc-grid{align-items:start}
+    .calc-output{position:sticky;top:96px}
+    .compare-card li{align-items:flex-start}
+    .inside-visual{height:176px;display:flex;align-items:center;justify-content:center}
+    .inside-visual .doc{width:132px;height:154px;transform:rotate(-2deg)}
+    .mini-sheet,.chat-bubble{width:100%}
+    .step::before{color:var(--green);-webkit-text-stroke:0;font-size:2.35rem}
+    .offer{gap:40px}
+    .price{align-items:center;flex-wrap:nowrap;white-space:nowrap}
+    .price strong{font-size:clamp(3.6rem,6vw,5rem)}
+    .price span{padding-bottom:0;line-height:1.15}
+    .seal{width:64px;height:64px;text-align:center;line-height:1.05}
+    .final-cta{padding:64px 0 76px}
+    .final-cta .btn{max-width:100%;white-space:normal;text-align:center}
+    footer{padding:38px 0 104px}
+    .footer-inner{display:grid;grid-template-columns:1.4fr 1fr auto;align-items:start}
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr;gap:48px}
+      .calc-output{position:static}
+      .footer-inner{grid-template-columns:1fr}
+    }
+    @media (max-width:680px){
+      .wrap{width:calc(100% - 32px)}
+      .brand{font-size:.96rem}.brand-mark{width:38px;height:38px}
+      .hero-grid{gap:38px;padding:38px 0 58px}
+      h1{font-size:clamp(2.55rem,12.5vw,3.65rem)}
+      .hero-copy{font-size:1.05rem}
+      .hero-actions{gap:10px}.hero-actions .btn{width:100%}
+      .hero-actions .btn-ghost{width:auto;margin-inline:auto;padding:8px 12px}
+      .proof-row{display:grid;grid-template-columns:1fr 1fr}
+      .proof-pill{justify-content:center;text-align:center;border-radius:16px;min-height:48px;padding:9px 8px;font-size:.84rem;line-height:1.2}
+      .demo-shell{margin-top:54px}
+      .float-card{display:block;font-size:.88rem;padding:9px 12px}
+      .float-a{left:14px;top:-52px}.float-b{right:14px;bottom:-48px}
+      .dashboard{padding:18px 16px 24px}
+      .dash-top{gap:10px}.dash-sub{font-size:.82rem}
+      .result-price{font-size:2.35rem}
+      section{padding:60px 0}
+      .card{padding:24px}
+      .calc-panel,.calc-output{padding:24px}
+      .break-row{grid-template-columns:92px 1fr 88px}
+      .offer{padding:30px 20px;gap:30px}
+      .price-card{padding:24px 22px}
+      .price strong{font-size:4rem}
+      .price span{font-size:.92rem}
+      .guarantee{align-items:flex-start}
+      .mobile-cta{left:10px;right:10px;bottom:10px;border-radius:20px}
+      .mobile-cta .btn{padding:14px 12px;font-size:.94rem}
+      footer{padding-bottom:118px}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Orçamento sem Prejuízo, voltar ao início">
+        <span class="brand-mark" aria-hidden="true">R$</span>
+        <span>Orçamento sem Prejuízo<small>Portal Bambu</small></span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#conteudo-kit">O que vem no kit</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="btn btn-small" href="https://pay.cakto.com.br/muta6m5_1508895" data-checkout-cta="true">Quero o kit · R$ 67,99</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!--
+      HERO PRINCIPAL / TESTE A (ativo):
+      Dor direta + demonstração animada + CTA de benefício.
+      CTA A: "Quero precificar certo por R$ 67,99 no total"
+
+      HERO TESTE B (comentado para teste futuro, não renderiza):
+      Título: "O cliente pediu desconto. Você sabe até onde pode ir?"
+      Subtítulo: "Descubra sua margem antes de responder e pare de tirar o desconto do próprio bolso."
+      CTA B: "Ver minha margem antes de fechar"
+
+      HERO TESTE C (comentado para teste futuro, não renderiza):
+      Título: "Sua hora vale mais do que o chute que você manda no WhatsApp."
+      Subtítulo: "Calcule hora, material, deslocamento, imposto, taxa e lucro em uma planilha feita para prestadores."
+      CTA C: "Calcular meu próximo orçamento"
+    -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Para quem vive de serviço</span>
+          <h1 id="titulo-principal">Pare de mandar <span class="highlight">preço no chute.</span></h1>
+          <p class="hero-copy">Descubra quanto cobrar antes de mandar o preço no WhatsApp, contando sua hora, material, deslocamento, imposto, taxa e margem. Sem chute. Sem desconto tirado do seu bolso.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://pay.cakto.com.br/muta6m5_1508895" data-checkout-cta="true">Quero precificar certo por R$ 67,99 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#demonstracao">Ver a conta funcionando</a>
+          </div>
+          <p class="hero-note">Total no checkout: R$ 67,99 (produto R$ 67 + taxa da plataforma R$ 0,99). Pagamento único e garantia de 7 dias.</p>
+          <div class="proof-row" aria-label="Resumo do produto">
+            <span class="proof-pill"><span aria-hidden="true">✓</span> PDF de 12 páginas</span>
+            <span class="proof-pill"><span aria-hidden="true">✓</span> Dashboard + cenários</span>
+            <span class="proof-pill"><span aria-hidden="true">✓</span> Proposta integrada</span>
+            <span class="proof-pill"><span aria-hidden="true">✓</span> Controle de recebíveis</span>
+          </div>
+        </div>
+
+        <div class="demo-shell" aria-label="Demonstração animada do cálculo de um orçamento">
+          <div class="demo-glow" aria-hidden="true"></div>
+          <div class="float-card float-a" aria-hidden="true"><small>Sua hora</small>R$ 59,09</div>
+          <div class="float-card float-b" aria-hidden="true"><small>Margem protegida</small>20%</div>
+          <div class="dashboard" id="dashboard-demo">
+            <div class="dash-top">
+              <div>
+                <div class="dash-title">Calculadora de orçamento</div>
+                <div class="dash-sub">Exemplo ilustrativo calculado na planilha</div>
+              </div>
+              <div>
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="live-badge" style="margin-top:10px">Calculando</div>
+              </div>
+            </div>
+
+            <div class="sheet" role="table" aria-label="Resumo dos custos do exemplo">
+              <div class="sheet-head" role="row"><span>Item</span><span>Leitura</span><span style="text-align:right">Valor</span></div>
+              <div class="sheet-row" data-demo-row role="row"><span>Mão de obra + ajudante</span><span class="tag">tempo</span><strong>R$ 376,36</strong></div>
+              <div class="sheet-row" data-demo-row role="row"><span>Material (R$ 450 + 15%)</span><span class="tag">compra</span><strong>R$ 517,50</strong></div>
+              <div class="sheet-row" data-demo-row role="row"><span>Deslocamento e consumíveis</span><span class="tag">custo</span><strong>R$ 111,00</strong></div>
+              <div class="sheet-row" data-demo-row role="row"><span><strong>Base do cálculo</strong></span><span class="tag">base</span><strong>R$ 1.004,86</strong></div>
+            </div>
+
+            <div class="result-card">
+              <div>
+                <small>Preço para enviar ao cliente</small>
+                <div class="result-price" id="demo-price">R$ 1.004,86</div>
+              </div>
+              <div class="margin-chip"><span>Imposto/taxas 6%</span>Margem de 20%</div>
+            </div>
+
+            <div class="whatsapp" id="demo-whatsapp">
+              <strong>Mensagem pronta para o WhatsApp</strong>
+              Olá! O valor total do serviço é <b>R$ 1.357,92</b>, com mão de obra, materiais descritos e deslocamento incluídos.
+            </div>
+            <div class="demo-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Profissões atendidas">
+      <div class="marquee-track">
+        <span>Eletricistas <b>✦</b> Instaladores <b>✦</b> Técnicos <b>✦</b> Mecânicos <b>✦</b> Marceneiros <b>✦</b> Pintores <b>✦</b> Refrigeração <b>✦</b> Manutenção <b>✦</b></span>
+        <span aria-hidden="true">Eletricistas <b>✦</b> Instaladores <b>✦</b> Técnicos <b>✦</b> Mecânicos <b>✦</b> Marceneiros <b>✦</b> Pintores <b>✦</b> Refrigeração <b>✦</b> Manutenção <b>✦</b></span>
+      </div>
+    </div>
+
+    <section aria-labelledby="dor-titulo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">O vazamento invisível</div>
+          <h2 id="dor-titulo">O problema não é falta de serviço. É preço no chute.</h2>
+          <p class="lead">Você soma o material, inventa um valor de mão de obra e só percebe depois que esqueceu metade da conta. O cliente fica feliz. Quem paga a diferença é você.</p>
+        </div>
+        <div class="pain-grid">
+          <article class="card reveal">
+            <div class="pain-number">01</div>
+            <h3>Sua hora sai de graça</h3>
+            <p>Visita, orçamento, compra de material, trânsito e retorno consomem o dia, mas quase nunca entram no preço.</p>
+          </article>
+          <article class="card reveal reveal-delay-1">
+            <div class="pain-number">02</div>
+            <h3>O desconto sai do lucro</h3>
+            <p>Sem saber a margem, qualquer “faz por menos?” vira dinheiro tirado do seu bolso para fechar rápido.</p>
+          </article>
+          <article class="card reveal reveal-delay-2">
+            <div class="pain-number">03</div>
+            <h3>Um retorno apaga tudo</h3>
+            <p>Taxa, imposto, ajudante e garantia apertam a conta. Um imprevisto pequeno transforma serviço bom em prejuízo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="calculator-section" id="demonstracao" aria-labelledby="calc-titulo">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <div class="kicker">Demonstração interativa</div>
+          <h2 id="calc-titulo">Mexa nos números. Veja a margem aparecer.</h2>
+          <p class="lead">Esta é uma amostra da lógica da planilha. O exemplo começa com o custo verificado de R$ 1.004,86, imposto/taxas de 6% e margem de 20%.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel reveal">
+            <h3>Seu orçamento, sem achismo</h3>
+            <p>Ajuste os controles e observe o preço, o imposto e o lucro estimado mudarem na hora.</p>
+
+            <div class="control">
+              <label for="cost-range">Custo direto do serviço <output id="cost-output" for="cost-range">R$ 1.004,86</output></label>
+              <input id="cost-range" type="range" min="100" max="5000" step="0.01" value="1004.86">
+              <div class="range-labels"><span>R$ 100</span><span>R$ 5.000</span></div>
+            </div>
+
+            <div class="control">
+              <label for="tax-range">Imposto e taxas <output id="tax-output" for="tax-range">6%</output></label>
+              <input id="tax-range" type="range" min="0" max="20" step="0.5" value="6">
+              <div class="range-labels"><span>0%</span><span>20%</span></div>
+            </div>
+
+            <div class="control">
+              <label for="margin-range">Margem desejada <output id="margin-output" for="margin-range">20%</output></label>
+              <input id="margin-range" type="range" min="0" max="40" step="1" value="20">
+              <div class="range-labels"><span>0%</span><span>40%</span></div>
+            </div>
+
+            <div class="control">
+              <label for="discount-range">Desconto para o cliente <output id="discount-output" for="discount-range">0%</output></label>
+              <input id="discount-range" type="range" min="0" max="30" step="1" value="0">
+              <div class="range-labels"><span>sem desconto</span><span>30%</span></div>
+            </div>
+
+            <div class="preset-row" aria-label="Cenários rápidos">
+              <button class="preset" type="button" data-preset="example" aria-pressed="true">Exemplo verificado</button>
+              <button class="preset" type="button" data-preset="tight" aria-pressed="false">Margem apertada</button>
+              <button class="preset" type="button" data-preset="discount" aria-pressed="false">Desconto de 10%</button>
+            </div>
+          </div>
+
+          <div class="calc-output reveal reveal-delay-1" aria-live="polite">
+            <div class="output-top">
+              <div>
+                <div class="output-label">Preço para enviar</div>
+                <div class="output-price" id="price-output">R$ 1.357,92</div>
+              </div>
+              <div class="status" id="margin-status">Margem saudável</div>
+            </div>
+
+            <div class="breakdown">
+              <div class="break-row">
+                <span>Custo direto</span>
+                <div class="bar bar-cost"><i id="cost-bar"></i></div>
+                <strong id="cost-breakdown">R$ 1.004,86</strong>
+              </div>
+              <div class="break-row">
+                <span>Imposto/taxas</span>
+                <div class="bar bar-tax"><i id="tax-bar"></i></div>
+                <strong id="tax-breakdown">R$ 81,48</strong>
+              </div>
+              <div class="break-row">
+                <span>Lucro estimado</span>
+                <div class="bar bar-profit"><i id="profit-bar"></i></div>
+                <strong id="profit-breakdown">R$ 271,58</strong>
+              </div>
+            </div>
+
+            <div class="formula">Preço = custo direto ÷ (1 − imposto/taxas − margem)</div>
+            <p class="calc-note" id="calc-note">No exemplo, sobram R$ 271,58 depois do custo direto e de 6% de imposto/taxas. Seus números dependem dos seus custos, regime e execução.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="comparacao-titulo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">A diferença na prática</div>
+          <h2 id="comparacao-titulo">O mesmo serviço. Duas formas de precificar.</h2>
+          <p class="lead">Exemplo ilustrativo com custo direto de R$ 1.004,86 e imposto/taxas de 6%.</p>
+        </div>
+        <div class="compare reveal">
+          <article class="compare-card bad">
+            <div class="label">Preço no chute</div>
+            <div class="compare-price">R$ 1.100</div>
+            <p>Parece que sobrou dinheiro. Mas depois de 6% de imposto/taxas, o lucro estimado é de só <strong>R$ 29,14</strong>.</p>
+            <div class="mini-bar" aria-hidden="true"><i style="--w:11%"></i></div>
+            <ul>
+              <li><span aria-hidden="true">×</span> Margem real de apenas 2,6%</li>
+              <li><span aria-hidden="true">×</span> Qualquer retorno come o resultado</li>
+              <li><span aria-hidden="true">×</span> Desconto vira prejuízo rápido</li>
+            </ul>
+          </article>
+          <div class="versus" aria-hidden="true">VS</div>
+          <article class="compare-card good">
+            <div class="label">Preço calculado</div>
+            <div class="compare-price">R$ 1.357,92</div>
+            <p>Com margem desejada de 20%, o lucro estimado fica em <strong>R$ 271,58</strong> depois do custo e do imposto/taxas.</p>
+            <div class="mini-bar" aria-hidden="true"><i style="--w:100%"></i></div>
+            <ul>
+              <li><span aria-hidden="true">✓</span> Cada custo aparece antes de fechar</li>
+              <li><span aria-hidden="true">✓</span> Você sabe até onde o desconto pode ir</li>
+              <li><span aria-hidden="true">✓</span> Preço defendido com conta, não com opinião</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="conteudo-kit" aria-labelledby="kit-titulo">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <div class="kicker">O que você recebe</div>
+          <h2 id="kit-titulo">Um kit pequeno. Direto ao ponto.</h2>
+          <p class="lead">Nada de curso gigante para assistir depois. É material para abrir, preencher e usar no próximo orçamento.</p>
+        </div>
+        <div class="inside-grid">
+          <article class="card inside-card reveal">
+            <div class="inside-visual" aria-hidden="true">
+              <div class="doc"><b>GUIA<br>ORÇAMENTO<br>SEM PREJUÍZO</b><i></i><i></i><i></i></div>
+            </div>
+            <div class="inside-body">
+              <h3>Guia em PDF de 12 páginas</h3>
+              <p>Método completo, custos que escapam, cenários de desconto e como defender o preço sem entrar em guerra de preço.</p>
+              <ul><li>Valor da hora</li><li>Margem sobre material</li><li>Checklist antes de enviar</li></ul>
+            </div>
+          </article>
+
+          <article class="card inside-card reveal reveal-delay-1">
+            <div class="inside-visual" aria-hidden="true">
+              <div class="mini-sheet">
+                <div><span>Item</span><strong>Valor</strong></div>
+                <div><span>Sua hora</span><strong>R$ 59,09</strong></div>
+                <div><span>Materiais</span><strong>R$ 450,00</strong></div>
+                <div><span>Preço final</span><strong>R$ 1.357,92</strong></div>
+              </div>
+            </div>
+            <div class="inside-body">
+              <h3>Planilha com dashboard</h3>
+              <p>Dashboard visual, valor da hora, materiais, calculadora, cenários de desconto e texto para WhatsApp. Funciona no Excel, Google Planilhas e LibreOffice.</p>
+              <ul><li>Dashboard para enxergar preço, margem e lucro</li><li>Cenários de desconto antes de responder</li><li>Exemplo já calculado</li></ul>
+            </div>
+          </article>
+
+          <article class="card inside-card reveal reveal-delay-2">
+            <div class="inside-visual" aria-hidden="true">
+              <div class="chat-bubble">Consigo ajustar tirando algum item do escopo. Mantendo tudo igual, este é o menor valor sem comprometer material e garantia.</div>
+            </div>
+            <div class="inside-body">
+              <h3>Proposta e controle integrados</h3>
+              <p>Mensagens prontas, proposta editável e controle de orçamentos e recebíveis para acompanhar entrada, saldo e vencimento.</p>
+              <ul><li>Proposta profissional editável</li><li>Contrato, ordem de serviço e recibo editáveis</li>
+              <li>Controle de entrada, saldo e vencimento</li><li>Escopo protegido por escrito</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="passos-titulo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Como funciona</div>
+          <h2 id="passos-titulo">Do custo escondido ao preço enviado.</h2>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><h3>Descubra sua hora</h3><p>Informe renda desejada, custos fixos e horas realmente faturáveis.</p></article>
+          <article class="step reveal reveal-delay-1"><h3>Liste o serviço</h3><p>Material, ajudante, deslocamento, consumíveis e outros custos diretos.</p></article>
+          <article class="step reveal reveal-delay-2"><h3>Proteja a margem</h3><p>A planilha embute imposto, taxas e lucro antes de mostrar o preço.</p></article>
+          <article class="step reveal reveal-delay-3"><h3>Envie com segurança</h3><p>Copie o texto pronto e responda ao desconto sabendo seu limite.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section aria-labelledby="fluxo-titulo">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <div class="kicker">Por que não é só mais uma planilha de R$ 37 a R$ 47</div>
+          <h2 id="fluxo-titulo">Do cálculo ao recebimento, sem trocar de ferramenta.</h2>
+          <p class="lead">Kits baratos costumam parar na conta ou em documentos soltos. Aqui, preço, negociação, formalização e cobrança fazem parte do mesmo fluxo.</p>
+        </div>
+        <div class="steps reveal">
+          <article class="step"><h3>Calcule com profundidade</h3><p>Dashboard, valor da hora, material, imposto, margem e cenários de desconto antes de responder.</p></article>
+          <article class="step"><h3>Apresente e negocie</h3><p>Proposta editável e mensagens prontas para defender escopo, entrada e preço sem baixar no desespero.</p></article>
+          <article class="step"><h3>Formalize o serviço</h3><p>Contrato, ordem de serviço e recibo editáveis para registrar o combinado com mais clareza.</p></article>
+          <article class="step"><h3>Acompanhe o dinheiro</h3><p>Controle de orçamentos e recebíveis com entrada, saldo, vencimento e status de cada cliente.</p></article>
+        </div>
+        <div class="formula reveal" style="margin-top:34px">R$ 67,99 no total = produto R$ 67,00 + taxa da plataforma R$ 0,99. Sem mensalidade e sem surpresa no checkout.</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="oferta-titulo">
+      <div class="wrap">
+        <div class="offer reveal" id="comprar">
+          <div>
+            <div class="kicker" style="color:var(--yellow)">Orçamento sem Prejuízo</div>
+            <h2 id="oferta-titulo">Tudo que você recebe por R$ 67,99 no total.</h2>
+            <p class="lead">Guia, planilha, mensagens, proposta, documentos e controle para calcular, enviar, formalizar e acompanhar o próximo orçamento sem esconder custo no próprio bolso.</p>
+            <ul class="check-list">
+              <li><span class="check" aria-hidden="true">✓</span> Guia em PDF de 12 páginas</li>
+              <li><span class="check" aria-hidden="true">✓</span> Planilha com dashboard, cenários de desconto e exemplo verificado</li>
+              <li><span class="check" aria-hidden="true">✓</span> Modelos de mensagem para WhatsApp</li>
+              <li><span class="check" aria-hidden="true">✓</span> Proposta editável integrada ao kit</li>
+              <li><span class="check" aria-hidden="true">✓</span> Bônus: contrato, ordem de serviço e recibo editáveis</li>
+              <li><span class="check" aria-hidden="true">✓</span> Controle de orçamentos e recebíveis integrado</li>
+              <li><span class="check" aria-hidden="true">✓</span> Acesso após a confirmação do pagamento</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="from">Total no checkout, sem mensalidade</div>
+            <div class="price"><strong>R$ 67,99</strong><span>total</span></div>
+            <p style="color:var(--muted);margin:0">Produto R$ 67,00 + taxa da plataforma R$ 0,99 = <strong>R$ 67,99</strong>. Sem mensalidade.</p>
+            <a class="btn" href="https://pay.cakto.com.br/muta6m5_1508895" data-checkout-cta="true">Quero precificar certo <span aria-hidden="true">→</span></a>
+            <p class="secure-note">Total exibido antes de pagar: R$ 67,99. Garantia de 7 dias.</p>
+            <div class="guarantee">
+              <div class="seal" aria-hidden="true">7<br>dias</div>
+              <p><strong>Teste sem ficar preso.</strong><br>Se o kit não servir para você, peça o reembolso dentro de 7 dias pelo canal do checkout.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="duvidas" aria-labelledby="faq-titulo">
+      <div class="wrap faq">
+        <div class="section-head reveal" style="margin:0">
+          <div class="kicker">Perguntas frequentes</div>
+          <h2 id="faq-titulo">Antes de decidir, sem letra miúda.</h2>
+          <p class="lead">O kit ajuda a calcular. Ele não inventa cliente, não promete renda e não substitui sua responsabilidade técnica ou tributária.</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <details>
+            <summary>Serve para o meu tipo de serviço?</summary>
+            <p>Serve para quem vende serviço com mão de obra e material: elétrica, instalação, manutenção, refrigeração, pintura, marcenaria, mecânica e similares. Você adapta custos, imposto e margem à sua realidade.</p>
+          </details>
+          <details>
+            <summary>Preciso saber Excel?</summary>
+            <p>Não. A aba “Comece aqui” guia o preenchimento e as células amarelas mostram onde mexer. A planilha funciona no Excel, Google Planilhas e LibreOffice.</p>
+          </details>
+          <details>
+            <summary>Isso garante que vou vender mais?</summary>
+            <p>Não. Nenhuma planilha garante cliente ou renda. Ela ajuda você a enxergar custo, imposto, taxa e margem antes de fechar, para não descobrir o prejuízo depois do serviço.</p>
+          </details>
+          <details>
+            <summary>Quanto pago no total?</summary>
+            <p>O produto custa R$ 67,00 e a plataforma acrescenta R$ 0,99 de taxa. O total no checkout é R$ 67,99, em pagamento único e sem mensalidade.</p>
+          </details>
+          <details>
+            <summary>O contrato substitui um advogado?</summary>
+            <p>Não. Contrato, ordem de serviço e recibo são modelos editáveis para organizar o combinado. Para serviços de maior valor ou risco, revise as condições com um profissional.</p>
+          </details>
+          <details>
+            <summary>Como recebo o material?</summary>
+            <p>Após a confirmação do pagamento no checkout oficial, você recebe o acesso ao pacote com guia, planilha, modelos de mensagem, proposta editável, contrato, ordem de serviço, recibo e controle de orçamentos.</p>
+          </details>
+          <details>
+            <summary>E se eu não gostar?</summary>
+            <p>Você tem 7 dias para pedir o reembolso pelo canal informado no checkout, conforme as condições da compra.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-titulo">
+      <div class="wrap reveal">
+        <div class="kicker">Próximo orçamento</div>
+        <h2 id="final-titulo">Mande o preço sabendo<br>onde está seu lucro.</h2>
+        <a class="btn btn-dark" href="https://pay.cakto.com.br/muta6m5_1508895" data-checkout-cta="true">Quero o kit completo por R$ 67,99 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Orçamento sem Prejuízo · Vendedor: Mario Augusto Bignami · Suporte e reembolso pelo canal do checkout</span>
+      <span>Resultados dependem dos seus custos, preços e execução.</span>
+      <a href="https://portalbambu.com.br/negocio/">Ferramentas grátis do BambuNegócio</a>
+    </div>
+  </footer>
+
+  <div class="mobile-cta" aria-label="Comprar Orçamento sem Prejuízo">
+    <div class="mobile-price"><small>Total no checkout</small>R$ 67,99</div>
+    <a class="btn" href="https://pay.cakto.com.br/muta6m5_1508895" data-checkout-cta="true">Quero precificar certo</a>
+  </div>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+      const percent = (value) => `${Number(value).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
+
+
+      document.querySelectorAll('[data-checkout-cta]').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.gtag) gtag('event', 'checkout_click', { product: 'orcamento-sem-prejuizo', value: 67.99, currency: 'BRL' });
+        });
+      });
+      const progress = document.querySelector('.progress');
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : '0%';
+      };
+      const mobileCta = document.querySelector('.mobile-cta');
+      const updateMobileCta = () => {
+        if (mobileCta) mobileCta.classList.toggle('is-visible', window.scrollY > 520);
+      };
+      updateProgress();
+      updateMobileCta();
+      window.addEventListener('scroll', () => { updateProgress(); updateMobileCta(); }, { passive: true });
+      window.addEventListener('resize', updateProgress);
+
+      const revealItems = document.querySelectorAll('.reveal, .compare');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('in-view'));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16, rootMargin: '0px 0px -40px 0px' });
+        revealItems.forEach((item) => observer.observe(item));
+      }
+
+      const demoRows = [...document.querySelectorAll('[data-demo-row]')];
+      const demoSteps = [...document.querySelectorAll('.demo-steps i')];
+      const demoPrice = document.getElementById('demo-price');
+      const demoWhatsapp = document.getElementById('demo-whatsapp');
+      const startPrice = 1004.86;
+      const endPrice = 1357.92;
+
+      const animateDemoPrice = () => {
+        if (reducedMotion) {
+          demoPrice.textContent = money.format(endPrice);
+          return;
+        }
+        const duration = 1100;
+        const start = performance.now();
+        const tick = (now) => {
+          const progressValue = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progressValue, 3);
+          demoPrice.textContent = money.format(startPrice + (endPrice - startPrice) * eased);
+          if (progressValue < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const runDemo = () => {
+        demoRows.forEach((row) => row.classList.remove('is-active'));
+        demoSteps.forEach((step) => step.classList.remove('is-done'));
+        demoWhatsapp.classList.remove('is-visible');
+        demoPrice.textContent = money.format(startPrice);
+
+        if (reducedMotion) {
+          if (demoRows.length) demoRows[demoRows.length - 1].classList.add('is-active');
+          demoSteps.forEach((step) => step.classList.add('is-done'));
+          demoWhatsapp.classList.add('is-visible');
+          animateDemoPrice();
+          return;
+        }
+
+        demoRows.forEach((row, index) => {
+          window.setTimeout(() => {
+            demoRows.forEach((item) => item.classList.remove('is-active'));
+            row.classList.add('is-active');
+            if (demoSteps[index]) demoSteps[index].classList.add('is-done');
+          }, 450 + index * 620);
+        });
+        window.setTimeout(animateDemoPrice, 450 + demoRows.length * 620);
+        window.setTimeout(() => demoWhatsapp.classList.add('is-visible'), 1900 + demoRows.length * 620);
+      };
+
+      runDemo();
+      if (!reducedMotion) window.setInterval(runDemo, 8200);
+
+      const dashboard = document.getElementById('dashboard-demo');
+      if (dashboard && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        dashboard.addEventListener('pointermove', (event) => {
+          const rect = dashboard.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          dashboard.style.transform = `translateY(-4px)`;
+        });
+        dashboard.addEventListener('pointerleave', () => {
+          dashboard.style.transform = '';
+        });
+      }
+
+      const inputs = {
+        cost: document.getElementById('cost-range'),
+        tax: document.getElementById('tax-range'),
+        margin: document.getElementById('margin-range'),
+        discount: document.getElementById('discount-range')
+      };
+      const outputs = {
+        cost: document.getElementById('cost-output'),
+        tax: document.getElementById('tax-output'),
+        margin: document.getElementById('margin-output'),
+        discount: document.getElementById('discount-output'),
+        price: document.getElementById('price-output'),
+        status: document.getElementById('margin-status'),
+        costBreakdown: document.getElementById('cost-breakdown'),
+        taxBreakdown: document.getElementById('tax-breakdown'),
+        profitBreakdown: document.getElementById('profit-breakdown'),
+        costBar: document.getElementById('cost-bar'),
+        taxBar: document.getElementById('tax-bar'),
+        profitBar: document.getElementById('profit-bar'),
+        note: document.getElementById('calc-note')
+      };
+
+      const updateCalculator = () => {
+        const cost = Number(inputs.cost.value);
+        const taxRate = Number(inputs.tax.value) / 100;
+        const marginRate = Number(inputs.margin.value) / 100;
+        const discountRate = Number(inputs.discount.value) / 100;
+        const denominator = 1 - taxRate - marginRate;
+        const basePrice = denominator > 0 ? cost / denominator : 0;
+        const price = basePrice * (1 - discountRate);
+        const taxAmount = price * taxRate;
+        const profit = price - taxAmount - cost;
+        const realMargin = price > 0 ? profit / price : 0;
+
+        outputs.cost.textContent = money.format(cost);
+        outputs.tax.textContent = percent(inputs.tax.value);
+        outputs.margin.textContent = percent(inputs.margin.value);
+        outputs.discount.textContent = percent(inputs.discount.value);
+        outputs.price.textContent = money.format(price);
+        outputs.costBreakdown.textContent = money.format(cost);
+        outputs.taxBreakdown.textContent = money.format(taxAmount);
+        outputs.profitBreakdown.textContent = money.format(profit);
+
+        const barBase = Math.max(price, cost, 1);
+        outputs.costBar.style.width = `${Math.min(100, Math.max(0, (cost / barBase) * 100))}%`;
+        outputs.taxBar.style.width = `${Math.min(100, Math.max(0, (taxAmount / barBase) * 100))}%`;
+        outputs.profitBar.style.width = `${Math.min(100, Math.max(0, (profit / barBase) * 100))}%`;
+
+        outputs.status.className = 'status';
+        if (profit < 0) {
+          outputs.status.classList.add('bad');
+          outputs.status.textContent = 'Prejuízo no cenário';
+          outputs.note.textContent = `Neste cenário faltam ${money.format(Math.abs(profit))} para cobrir custo direto e imposto/taxas. Suba o preço, reduza o desconto ou corte escopo.`;
+        } else if (realMargin < 0.1) {
+          outputs.status.classList.add('warn');
+          outputs.status.textContent = 'Margem apertada';
+          outputs.note.textContent = `Sobram ${money.format(profit)}, margem real de ${percent(realMargin * 100)}. Qualquer retorno ou imprevisto pode comer o resultado.`;
+        } else {
+          outputs.status.textContent = 'Margem saudável';
+          outputs.note.textContent = `Sobram ${money.format(profit)} depois do custo direto e de ${percent(inputs.tax.value)} de imposto/taxas. Margem real de ${percent(realMargin * 100)} sobre o preço.`;
+        }
+      };
+
+      Object.values(inputs).forEach((input) => input.addEventListener('input', () => {
+        document.querySelectorAll('[data-preset]').forEach((button) => button.setAttribute('aria-pressed', 'false'));
+        updateCalculator();
+      }));
+
+      const presets = {
+        example: { cost: 1004.86, tax: 6, margin: 20, discount: 0 },
+        tight: { cost: 1004.86, tax: 6, margin: 5, discount: 0 },
+        discount: { cost: 1004.86, tax: 6, margin: 20, discount: 10 }
+      };
+      document.querySelectorAll('[data-preset]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const preset = presets[button.dataset.preset];
+          if (!preset) return;
+          inputs.cost.value = preset.cost;
+          inputs.tax.value = preset.tax;
+          inputs.margin.value = preset.margin;
+          inputs.discount.value = preset.discount;
+          document.querySelectorAll('[data-preset]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          updateCalculator();
+        });
+      });
+
+      updateCalculator();
+    })();
+  </script>
+</body>
+</html>
