@@ -80,9 +80,10 @@
       "price": "68,75",
       "affiliate_url": "https://meli.la/2kdSUjN",
       "image_url": "",
-      "description": "Frete grátis na conferência. Link oficial com etiqueta bambuofertas. Foto oficial exata confirmar antes de postar. Conferido em 20/12/2026.",
+      "description": "PAUSADO 20/12/2026: Mario clicou e viu destino promostatus, nao Bambu Ofertas. Nao divulgar https://meli.la/2kdSUjN ate gerar link novo oficial na Central ML com etiqueta bambuofertas e provar destino no perfil/etiqueta do Mario. Sem foto oficial exata limpa confirmada.",
       "price_checked_at": "2026-12-20T10:40:00-03:00",
-      "source": "feed-bambu"
+      "source": "feed-bambu",
+      "status": "paused"
     },
     {
       "slug": "ml-fone-jskj-rap-a520-cupom",
@@ -95,7 +96,7 @@
       "coupon": "Cupom afiliado 35% aplicado no link (sem código)",
       "affiliate_url": "https://meli.la/18DgYJa",
       "image_url": "",
-      "description": "REVISAR antes de postar: preço com cupom visto na lista pública; total no carrinho e foto oficial exata ainda não confirmados. Conferido em 20/12/2026.",
+      "description": "REVISAR antes de postar: preço com cupom visto na lista pública; total no carrinho e foto oficial exata ainda não confirmados. Conferido em 20/12/2026. Antes de ativar: provar destino no perfil/etiqueta bambuofertas do Mario.",
       "price_checked_at": "2026-12-20T11:15:00-03:00",
       "source": "feed-bambu",
       "status": "paused"
