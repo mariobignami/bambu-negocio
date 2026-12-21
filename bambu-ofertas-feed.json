@@ -1,6 +1,22 @@
 {
- "updated_at": "2026-12-21T14:41:00-03:00",
+ "updated_at": "2026-12-21T15:18:00-03:00",
  "offers": [
+  {
+   "slug": "magalu-ventilador-mondial-nvt40-220v",
+   "program": "magalu",
+   "merchant": "Magalu",
+   "category": "Casa",
+   "title": "Ventilador de Mesa Mondial Turbo NVT-40 40cm 8 Pas 220V",
+   "price": "189,90 no Pix",
+   "affiliate_url": "https://www.magazinevoce.com.br/bambuofertas/ventilador-de-mesa-mondial-turbo-nvt-40-8p-b-40cm-8-pas-3-velocidades-preto-e-prata/p/238534400/ar/arvm/?seller_id=magazineluiza",
+   "image_url": "https://bambuofertas.com.br/fotos/ventilador-mondial-nvt40.jpg",
+   "photo": "~/workspace/bambu-ofertas/fotos-limpas-2026-12-21/ventilador-mondial-nvt40.jpg",
+   "description": "Magalu, 220V conferida (ha 110V), frete sem CEP nao exibido. Link loja bambuofertas provado no anuncio exato e.",
+   "price_checked_at": "2026-12-21T15:18:00-03:00",
+   "source": "canal-2026-12-21",
+   "status": "active",
+   "old_price": "286,00"
+  },
   {
    "slug": "shopee-mini-liquidificador-portatil-shake-usb",
    "program": "shopee",
@@ -489,22 +505,6 @@
    "price_checked_at": "2026-12-21T09:52:00-03:00",
    "source": "mineracao-lote-2026-12-21",
    "status": "paused"
-  },
-  {
-   "slug": "magalu-ventilador-mondial-nvt40-220v",
-   "program": "magalu",
-   "merchant": "Magalu",
-   "category": "Casa",
-   "title": "Ventilador de Mesa Mondial Turbo NVT-40 40cm 8 Pas 220V",
-   "price": "189,90 no Pix",
-   "affiliate_url": "https://www.magazinevoce.com.br/bambuofertas/ventilador-de-mesa-mondial-turbo-nvt-40-8p-b-40cm-8-pas-3-velocidades-preto-e-prata/p/238534400/ar/arvm/?seller_id=magazineluiza",
-   "image_url": "https://bambuofertas.com.br/fotos/ventilador-mondial-nvt40.jpg",
-   "photo": "~/workspace/bambu-ofertas/fotos-limpas-2026-12-21/ventilador-mondial-nvt40.jpg",
-   "description": "Magalu, 220V conferida (ha 110V), frete sem CEP nao exibido. Link loja bambuofertas provado no anuncio exato e.",
-   "price_checked_at": "2026-12-21T09:52:00-03:00",
-   "source": "mineracao-magalu-2026-12-21-slot0930",
-   "status": "active",
-   "old_price": "286,00"
   },
   {
    "slug": "shopee-kit-ferramentas-53-pecas",
