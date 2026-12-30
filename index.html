@@ -294,11 +294,18 @@ footer a .here{font-weight:500;font-size:.82em;opacity:.85}
 </main>
 
 <aside class="ad-slot" aria-label="Publicidade">
-  <ins class="adsbygoogle" data-ad-client="ca-pub-5726177251340565" data-ad-slot="3191846831" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+
 </aside>
 
 <!-- bambu:seo-tool -->
+
+<section class="bambu-conteudo-editorial" style="max-width:880px;margin:40px auto;padding:0 20px;line-height:1.65">
+<h2>Ferramentas para quem toca o próprio negócio</h2>
+<p>Nesta frente ficam os utilitários para o pequeno negócio: precificação, margem, controle simples de valores, recibos e contas que o autônomo e a pequena loja fazem toda semana.</p>
+<p>Serve para a manicure, a diarista, o entregador, o lojista e o prestador de serviço que precisam saber quanto cobrar sem sair no prejuízo: somar custo, tempo, deslocamento e margem antes de passar o preço para o cliente.</p>
+<p>Exemplo prático: antes de aceitar um serviço, some material, transporte e as horas trabalhadas, aplique a margem desejada e veja o preço mínimo. Cobrar abaixo disso é pagar para trabalhar.</p>
+<p>Limites: as contas são estimativas de planejamento. Imposto, taxa de cartão, inadimplência e custo fixo variam de negócio para negócio; ajuste os valores à sua realidade e, para decisões maiores, converse com um contador.</p>
+</section>
 <footer>
   <div class="wrap">
     <p class="family-title" data-i18n="familyTitle">Família Bambu</p>
@@ -1758,7 +1765,7 @@ function detectLang(){
   var fromUrl = params.get('lang');
   if (['pt','en','es'].indexOf(fromUrl) >= 0) return fromUrl;
   if (state.lang && ['pt','en','es'].indexOf(state.lang) >= 0) return state.lang;
-  var nav = (navigator.language || 'pt').slice(0,2).toLowerCase();
+  var nav='pt';
   return ['pt','en','es'].indexOf(nav) >= 0 ? nav : 'en';
 }
 function init(){
